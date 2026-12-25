@@ -1,0 +1,1006 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Ten interactive physics experiments with simulated instruments, data tables, graphing, and individual lab reports.">
+<meta name="theme-color" content="#f5f7fb"><meta name="color-scheme" content="light">
+<title>Vector Lab • Physics I</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%232956dd'/%3E%3Cpath d='M7 22Q15 4 21 20T34 15' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<style>:root{--bg:#f5f7fb;--paper:#fff;--title:#132038;--ink:#263750;--muted:#596b84;--blue:#2453d1;--border:#dfe5ee;--soft:#edf2fc;--green:#087858;--tint:#e5f7ef;--r:17px;--shadow:0 2px 5px #192d5206,0 7px 21px #192d5203}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+body:has(dialog[open]){overflow:hidden}
+p,h1,h2,h3,ol,li{margin:0}b,strong{font-weight:650}h1,h2,h3{color:var(--title);font-weight:680;line-height:1.18;letter-spacing:-.032em}
+h1{font-size:clamp(2rem,3.15vw,2.8rem);letter-spacing:-.048em}
+h2{font-size:1.38rem}h3{font-size:1.08rem;letter-spacing:-.02em}
+p{color:#445673;line-height:1.56;text-wrap:pretty}
+a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit;color:inherit}button,select,input[type=range],input[type=checkbox],summary,a{cursor:pointer;touch-action:manipulation}
+svg{flex-shrink:0;display:block}button{padding:0;border:0;background:none}
+button,a.link,.brand,.chooser{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:570;font-size:.928rem;line-height:1.3}
+button,a.tile,.link{transition:box-shadow .14s,transform .16s,background-color .14s,color .14s,border-color .14s}
+button:disabled{opacity:.44;cursor:default}button:not(:disabled):active{transform:scale(.985)}
+[hidden],#print{display:none!important}
+:focus-visible{outline:3px solid #5b8ff6;outline-offset:3px}
+input[type=checkbox]{accent-color:var(--blue);width:18px;height:18px;flex:none;margin:2px 0 0}
+.wrap{width:min(92%,1344px);margin-inline:auto}
+.row,.bar,.spread,.steps,.filters,.navlinks,.modalbar,.status,.hud,.transport,.reportcheck,.legend span,.fitstats,.withunit,.worklist a,.explore{display:flex;align-items:center;gap:12px}
+.spread,.worklist a,.hud,.modalbar,.reportcheck{justify-content:space-between}
+.spread,.row,.reportcheck{flex-wrap:wrap}
+.stack{display:flex;flex-direction:column;gap:19px;align-items:stretch;min-width:0}.tight{gap:10px}.push{margin-top:auto}
+.top{border-bottom:1px solid var(--border);background:#fff}
+.bar{height:76px;gap:24px}
+.brand{font-size:1.4rem;font-weight:735;letter-spacing:-.8px;color:#101d39;white-space:nowrap;gap:11px}
+.course{font-size:.93rem;color:var(--muted);font-weight:500;letter-spacing:.01em}
+#breadcrumbs{border-left:1px solid var(--border);display:flex;align-items:center;gap:0;padding-left:24px;min-height:22px}
+.navlinks{margin-left:auto;gap:24px}
+i[data-icon]{display:inline-flex;font-style:normal}.link{color:#445572;min-height:32px;gap:7px}.link:hover{color:var(--blue)}
+.primary,.outline,.trial,.iconbtn{min-height:43px;padding:10px 16px;border-radius:10px;font-weight:600}
+.primary{background:var(--blue);border:1px solid #214ec4;color:white;box-shadow:0 2px 2px #0b378113}
+.primary:hover:not(:disabled){background:#173fba}
+.outline,.trial{background:var(--paper);border:1px solid #d4ddeb;color:#283956}
+.outline:hover:not(:disabled),.trial:hover{background:#f1f5ff;color:var(--blue);border-color:#b4c8ef}
+.wide{width:100%;min-height:46px;font-size:1rem}
+.iconbtn{width:40px;min-height:40px;padding:0;color:#54627c}
+.iconbtn:hover{background:var(--soft)}
+.intro{display:flex;align-items:center;justify-content:space-between;gap:26px;padding:clamp(32px,5.2vh,59px) 0 36px}
+.intro p{margin-top:10px;font-size:1.075rem;color:#5b6c84}
+.progressBox{min-width:263px;max-width:320px;width:23%;align-self:center;padding-top:6px}
+.progressBox .spread{font-size:.883rem;color:#596983}
+.progressBox b{color:#273b5b}.segments{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:10px}
+.segments i{height:7px;background:#dce3f0;border-radius:3px}.segments .on{background:var(--blue)}.segments .part{background:#9cb6fd}
+.strip{margin-bottom:18px}.strip h2{font-size:1.28rem}.filters{gap:2px;border-radius:11px;background:#e8edf5;padding:4px;min-height:41px}
+.filter{padding:8px 15px;border-radius:8px;color:#5e6d86;font-size:.88rem;min-height:32px}
+.filter:hover{color:#192d4a}
+.filter[aria-pressed=true]{box-shadow:0 1px 4px #17304d18;background:white;color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:23px 20px}
+.tile{display:flex;flex-direction:column;border:1px solid var(--border);background:white;box-shadow:var(--shadow);border-radius:var(--r);overflow:hidden;position:relative;isolation:isolate}
+.thumb{position:relative;aspect-ratio:1.72;overflow:hidden;background:#0d1a30}
+.thumb svg{display:block;width:100%;height:100%}
+.number{position:absolute;left:13px;top:12px;color:#e7eefb;border:1px solid #bcd3f53b;background:#08192a96;font:550 .81rem/1 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.05em;border-radius:7px;padding:6px 8px}
+.info{padding:18px 17px 17px;display:flex;flex-direction:column;align-items:start;flex:1;gap:6px}
+.info h3{font-size:clamp(1.02rem,1.38vw,1.18rem);letter-spacing:-.027em;line-height:1.24}
+.info p{font-size:.925rem;line-height:1.4;color:#576981;margin-bottom:13px}
+.status{margin-top:auto;gap:7px;color:#536882;font-size:.855rem;font-weight:510;line-height:1.2}
+.s1,.kicker{color:var(--blue)}.s2,.good{color:var(--green)!important}
+.inDot{width:9px;height:9px;border-radius:50%;background:var(--blue)}
+@media(hover:hover){.tile:hover{transform:translateY(-4px);border-color:#adbfee;box-shadow:0 9px 22px #1c335117}.tile:hover h3{color:var(--blue)}}
+footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:23px 0 30px;color:var(--muted);font-size:.86rem;flex-wrap:wrap}
+footer .row{gap:18px}footer .row:first-child{gap:7px;flex-wrap:nowrap}footer .link{font-size:.875rem}
+.empty{padding:40px;text-align:center;color:var(--muted)}.empty svg{margin:0 auto 16px;color:#91a6cd}
+.labtitle{margin:30px 0 23px}.labtitle h1{font-size:clamp(1.78rem,2.65vw,2.28rem)}
+.titlegroup{gap:16px}
+.chooser{background:#e5ebff;color:#2149b6;font-size:.92rem;position:relative;gap:9px;border-radius:9px;min-height:38px;padding:7px 13px}
+.chooser select{position:absolute;opacity:0;inset:0;width:100%;height:100%}.chooser:focus-within{outline:2px solid var(--blue)}.chooser svg{transform:rotate(90deg);height:11px}
+.steps{border-bottom:1px solid #d7dfec;gap:clamp(15px,3.3vw,55px);margin:0 0 24px}
+.step{padding:0 4px 15px;gap:10px;font-size:.96rem;color:#596a82;position:relative;font-weight:550}
+.step span{height:25px;width:25px;font-size:.83rem;border-radius:50%;background:#e4eaf3;color:#536680;display:grid;place-items:center;font-weight:620}
+.step.current{color:var(--blue)}
+.step.current:after{content:"";position:absolute;bottom:-1px;height:3px;left:0;right:0;background:var(--blue);border-radius:2px}
+.step.current span{color:white;background:var(--blue)}.step.done span{background:#daf2e8;color:var(--green)}.step:hover{color:var(--blue)}
+.split{display:grid;grid-template-columns:minmax(0,1.68fr) minmax(335px,1fr);gap:22px;align-items:start}
+.opening{grid-template-columns:minmax(0,1.27fr) minmax(375px,1fr)}
+.surface{border:1px solid var(--border);border-radius:var(--r);background:var(--paper);box-shadow:var(--shadow);min-width:0;overflow:hidden}
+.pad{padding:clamp(19px,2.05vw,30px)}
+.sectionline{height:1px;background:var(--border)}
+.list{list-style:none;padding:0;counter-reset:chapter;display:grid;gap:14px;line-height:1.54;color:#354961}
+.list li{counter-increment:chapter;position:relative;padding-left:37px}
+.list li:before{content:counter(chapter);position:absolute;top:.06em;left:0;color:#234fbf;font-size:.82rem;font-weight:640;display:grid;place-items:center;background:#eaf0fe;height:24px;width:24px;border-radius:50%}
+.kicker,.essay small,.entries small{font-size:.77rem;line-height:1.4;font-weight:660;text-transform:uppercase;letter-spacing:.09em}
+.kicker,.essay small{color:#2858c5}
+.essay small{display:block;margin-bottom:7px}
+.formula{display:grid;gap:6px;padding:14px 17px;background:#f1f5ff;border-radius:11px}
+.formula span{font-weight:570;font-size:.89rem;color:#435c86}
+.formula strong{font:500 1.2rem/1.52 Georgia,"Times New Roman",serif;color:#1b3768;white-space:pre-wrap}
+.overview h2{font-size:1.5rem;margin-top:-7px}.overview p{margin-top:-5px}
+.instrument{width:100%;display:block}
+.screen{background:#0d1a30;color:#d9e7ff;overflow:hidden}
+.hud{padding:15px 20px 5px;font-size:.91rem;color:#eff4ff}
+#timer{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+#runstate{font-weight:550;color:#a7e7d8;display:flex;gap:8px;align-items:center}
+#runstate:before{content:'';width:7px;height:7px;background:#75e2c8;border-radius:50%;display:inline-block}
+.transport{padding:9px 18px 11px;gap:14px;border-top:1px solid #314058}
+.transport .iconbtn{color:#d4dff5;flex-shrink:0;width:34px;min-height:37px}
+.transport .iconbtn:hover{background:#273c5a}
+.transport #play{background:#eef4ff;color:#173054;border-radius:50%;height:39px;width:39px}
+#timeline{flex:1;min-width:18px;accent-color:#92baff;width:40%;height:27px}
+#timeline:disabled{opacity:.65;cursor:default}
+select{appearance:none;-webkit-appearance:none;padding:10px 37px 10px 13px;border-radius:9px;border:1px solid #cad5e5;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='14' viewBox='0 0 16 14'%3E%3Cpath d='M3 5l5 5 5-5' stroke='%23627695' fill='none' stroke-width='2'/%3E%3C/svg%3E") right 12px center no-repeat}
+.transport select{padding:6px 25px 6px 10px;font-size:.87rem;line-height:1.5;background-color:#1a2d49;background-position:right 6px center;border-color:#405578;color:#f6f8ff}
+#sensors,.pair{display:grid;grid-template-columns:1fr 1fr;gap:21px}#sensors{gap:0}
+#sensors div{display:flex;flex-direction:column;align-items:start;justify-content:center;gap:4px;padding:15px 23px;min-width:0}
+#sensors div+div{border-left:1px solid var(--border)}
+#sensors span{font-size:.91rem;color:#576984}
+#sensors strong{line-height:1.2;color:#536889;font-variant-numeric:tabular-nums;font-size:1.53rem;white-space:nowrap;letter-spacing:-.03em}
+#sensors .lit{color:#174dc4}#sensors small{font-size:.94rem;font-weight:500}
+.controls{align-self:stretch;gap:21px}.controls h3{font-size:1rem;margin-bottom:9px}
+#values{display:flex;flex-wrap:wrap;gap:8px}.trial{font-variant-numeric:tabular-nums;min-height:42px;padding:8px 13px;font-size:.94rem}
+.trial.passed{background:var(--tint);border-color:#bedfce;color:#09684a}
+.trial[aria-pressed=true]{background:#eaf0ff;box-shadow:0 0 0 1px #3661d8 inset;color:#224ac2;border-color:#3661d8}
+.hint{padding:14px 16px;border-radius:11px;font-size:.97rem;line-height:1.5;color:#304f80;background:#eff4ff}
+.explore{align-items:flex-start;gap:9px;cursor:pointer;font-size:.96rem}
+.notebook{margin-top:23px}
+.count{color:#3f5c8d;background:#edf3fc;font-size:.82rem;border-radius:7px;vertical-align:middle;padding:5px 9px;margin-left:7px;font-weight:570;letter-spacing:0;white-space:nowrap}
+.subtle{font-size:.96rem;color:#576a84;margin-top:8px}
+.scroll{overflow:auto;max-width:100%;margin:16px 0;border:1px solid var(--border);border-radius:11px}
+table{border-collapse:collapse;width:100%;text-align:left;border-spacing:0;font-size:.93rem;font-variant-numeric:tabular-nums}
+td,th{padding:10px 12px;color:#2f425f;border-bottom:1px solid var(--border);text-align:center}
+th{font-weight:610;color:#30435f}thead th{background:#f0f4fa;vertical-align:bottom;line-height:1.42}
+thead small{display:block;color:#607591;font-size:.725rem!important;letter-spacing:.07em!important;margin-bottom:3px}
+tbody tr:last-child>*{border-bottom:0}tr.active{background:#f0f5ff}
+.entries th:first-child{position:sticky;left:0;background:#f4f7fc;z-index:1;width:58px;padding:9px}
+.entries .rowno{border-radius:7px;min-width:34px;min-height:34px;color:#355172;border:1px solid #d3ddec;background:white}
+.entries tr.active .rowno{background:var(--blue);border-color:var(--blue);color:white}
+.entries td{padding:8px 10px;min-width:105px}
+.entries td.fixed{font-weight:600;min-width:68px}
+.checkmark{font-size:.85rem;color:#60708b;white-space:nowrap}.checkmark .row{align-items:center;justify-content:center;gap:4px;flex-wrap:nowrap}
+.cell,.field input,textarea{font-size:1rem;line-height:1.45;border-radius:9px;border:1px solid #c5d2e6;background:white;width:100%;padding:10px 12px;display:block;text-align:left;min-width:0}
+.cell{max-width:172px;min-width:92px;margin:auto;font-variant-numeric:tabular-nums;text-align:center;padding:8px 5px}
+.cell:disabled{background:#f6f8fc;border-color:#e4eaf3}.cell:disabled::placeholder{opacity:0}
+.cell.right{border-color:#b1d6c9}.cell[aria-invalid=true]{border-color:#d55126;background:#fff4f0}
+::placeholder{color:#8291a8}textarea{resize:vertical;min-height:76px}
+.field,.essay{display:block;font-weight:560;line-height:1.5;font-size:1rem;min-width:0}
+.field input,.field select,.essay textarea,.withunit{font-weight:400;margin-top:7px;width:100%}.field small{font-weight:400;color:#62738b}
+.withunit{gap:9px}.withunit b{font-size:.93rem;color:#3f5575;white-space:nowrap}.withunit input{margin:0}
+.feedback{background:#fff2e9;border-radius:10px;color:#96401c;padding:12px 16px;font-size:.944rem}
+.feedback.success{color:#08634a;background:#e2f6ee}.tablebar{margin-top:19px}
+.caption{font-size:.9rem;color:#576a85}
+details{padding:3px 0}summary{font-weight:590;color:#254fc2;font-size:.95rem}details p{margin-top:8px}
+.graphEmpty{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:275px;background:#f7f9fd;border:1px dashed #c1d0e5;border-radius:12px;padding:30px}
+.chart{width:100%;display:block}
+.legend span{font-size:.9rem;gap:7px;color:#455974}.legend i{width:10px;height:10px;display:inline-block;background:#2954d2;border-radius:50%}.legend span:nth-child(2) i{width:19px;height:3px;border-radius:0;background:#e8782a}
+.fitstats{align-items:flex-start;gap:16px;padding:15px 17px;border-radius:11px;background:#eff4ff;display:grid;grid-template-columns:1.25fr 1fr .8fr}
+.fitstats small{display:block;color:#475d82;font-size:.865rem}
+.fitstats b{font-size:1.15rem;letter-spacing:-.02em;word-break:break-word}
+.fitstats span{font-size:.9rem;color:#526689}
+.graphCard{position:sticky;top:15px}
+.reportPage{max-width:1024px;margin:auto;gap:22px}
+.reportPage .kicker{margin-bottom:4px}.reportPage .scroll{margin:0}
+.reportPlot{max-width:720px;width:100%;margin:0 auto}
+.reportPlot .caption{margin:6px 0 14px}
+.bonus{background:#f4f7fd;border-radius:14px;padding:20px}.bonus button{align-self:start}
+.reportcheck{background:#f3f6fb;border-radius:12px;padding:13px 18px}
+.reportcheck button{font-size:.88rem;gap:4px}
+dialog{max-height:90dvh;max-width:min(94vw,630px);width:610px;border:1px solid #dfe6ef;border-radius:18px;padding:0;box-shadow:0 24px 80px #10192935;color:var(--ink)}
+dialog::backdrop{background:#07182d8c;backdrop-filter:blur(4px)}
+.modalbar{padding:16px 24px;border-bottom:1px solid var(--border);background:white;position:sticky;top:0}
+#mbody{padding:23px 25px 27px}
+.worklist a{padding:13px 7px;font-size:.95rem;border-bottom:1px solid var(--border)}
+.worklist a:hover{background:#eff4ff}.worklist span{font-size:.88rem;text-align:right;color:#566e95}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#172c47;font-size:.94rem;color:white;border-radius:12px;width:max-content;max-width:92vw;padding:13px 18px;box-shadow:0 3px 20px #07192c25;z-index:12}
+@media(max-width:1199px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.wrap{width:94%}.split{gap:17px;grid-template-columns:minmax(0,1.53fr) minmax(315px,1fr)}.opening{grid-template-columns:1fr 1fr}.controls{gap:16px}.intro p{font-size:1rem}.titlegroup{gap:12px}}
+@media(max-width:970px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.split{grid-template-columns:1fr}.wrap{max-width:815px;width:92%}.intro{align-items:flex-start;flex-direction:column;padding:29px 0 24px;gap:15px}.progressBox{max-width:100%;width:100%;min-width:0}.bar{height:69px}.navlinks{gap:18px}.graphCard{position:static}.graph .graphCard{grid-row:2}.preview svg{max-height:260px;background:#0d1a30}.steps{justify-content:space-between;gap:8px}.labtitle{margin-top:23px}.step{font-size:.9rem}.filter{padding:7px 11px}.controls .push{display:grid;grid-template-columns:1fr 1fr}.labtitle .outline{padding:9px 13px}}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.step{flex-direction:column;gap:6px;padding:0 2px 11px}.navlinks .link span{display:none}.navlinks .link{width:35px}.bar{gap:16px}.navlinks{gap:6px}.navlinks .outline{font-size:.86rem;min-height:38px;padding:7px 10px}.navlinks{flex-wrap:nowrap}#breadcrumbs{padding-left:12px}.labtitle .outline span{display:none}.labtitle .outline{width:38px;min-height:38px;padding:8px}.labtitle .row{gap:7px}.pair{grid-template-columns:1fr;gap:12px}.graphCard{padding:16px}.preview svg{max-height:unset}.titlegroup{flex-wrap:nowrap}.labtitle h1{font-size:1.5rem}.brand{font-size:1.2rem;gap:7px}.brand svg{width:33px}.strip .filters{margin-left:auto}.steps{margin-bottom:15px}.tag{font-size:.86rem}.info{padding:14px}.number{font-size:.73rem;top:9px;left:9px;padding:5px 6px}.navlinks{margin-left:auto}footer .row{gap:14px}.intro h1{font-size:2rem}.modalbar{padding:11px 18px}.transport{gap:7px;padding:7px 12px}.pad{padding:17px}.fitstats{grid-template-columns:1fr 1fr 1fr;padding:12px;gap:8px}.fitstats b{font-size:1rem}.fitstats span{font-size:.84rem}.stack{gap:15px}.chooser{font-size:.85rem;padding:7px 10px}.steps span{width:22px;height:22px}.tablebar .row{width:100%}.tablebar button{flex:1}.subtle{font-size:.9rem}}
+@media(max-width:515px){.wrap{width:calc(100% - 30px)}.course{display:none}#breadcrumbs:has(.course){display:none}.bar{gap:10px;height:62px}.bar .brand{font-size:1.09rem;letter-spacing:-.6px}.bar .brand svg{width:31px;height:31px}#breadcrumbs{padding:0;border:0}#breadcrumbs .link{font-size:.815rem;gap:4px}#breadcrumbs svg{width:15px}.navlinks .link{width:29px}.navlinks .outline{font-size:.8rem;padding:7px;gap:4px}.navlinks .outline svg{width:15px}.intro{padding:25px 0 21px}.intro p{margin-top:8px;font-size:.966rem}.progressBox .spread{font-size:.845rem}.strip{gap:10px;margin-bottom:14px}.strip h2{font-size:1.11rem}.filters{width:100%;justify-content:space-between;gap:0;min-height:37px}.filter{font-size:.84rem;flex:1;padding:7px;white-space:nowrap}.grid{gap:13px 11px}.tile{border-radius:13px}.info{padding:12px 11px;gap:6px}.info h3{font-size:1rem;line-height:1.2}.info p{font-size:.84rem;margin-bottom:7px}.status{font-size:.805rem;gap:5px}.number{font-size:.67rem;padding:4px 5px;top:7px;left:7px}.thumb{aspect-ratio:1.46}.thumb .instrument{width:114%;margin-left:-7%}.titlegroup{max-width:calc(100% - 92px)}.labtitle{align-items:center;gap:5px;margin:20px 0 22px}.labtitle h1{font-size:1.35rem}.chooser{font-size:.79rem;padding:6px 8px;min-height:34px;gap:5px;flex-shrink:0}.chooser svg{width:10px}.step{font-size:.81rem}.step span{font-size:.75rem}.surface{border-radius:14px}.overview h2{font-size:1.28rem}h2{font-size:1.23rem}.formula strong{font-size:1.08rem}.transport{padding:6px 8px;gap:4px}.transport .iconbtn{width:30px}.transport #play{width:35px;height:35px;min-height:35px}.transport select{font-size:.8rem;padding:5px 20px 5px 6px;background-position:right 3px center}#sensors div{padding:12px 13px}#sensors strong{font-size:1.27rem}#sensors span{font-size:.86rem}.hud{padding:13px 13px 3px;font-size:.85rem}.controls .push{grid-template-columns:1fr;gap:9px}.trial{padding:7px 10px;font-size:.9rem}.entries td{padding:6px;min-width:93px}.entries .cell{min-width:81px}.checkmark{font-size:.8rem}th,td{padding:8px;font-size:.865rem}.entries th:first-child{padding:5px}.count{font-size:.765rem}.controls h2,.notebook h2{font-size:1.1rem}.notebook{margin-top:16px}.notebook .spread{gap:7px}.notebook .link{font-size:.85rem}.graphEmpty{padding:20px;min-height:190px}.graph .legend span{font-size:.81rem}.graph .legend{gap:9px}.graph .link{font-size:.84rem}.primary,.outline{padding:9px 13px}.row{gap:8px}.reportcheck{padding:12px}.reportcheck .row{gap:12px}.reportcheck button{font-size:.8rem}#mbody{padding:17px}.worklist a{font-size:.86rem}.worklist span{font-size:.8rem}}
+@media(max-width:384px){.bar .brand{font-size:0;gap:0}.bar .brand svg{width:34px}.grid{gap:10px}.info{padding:10px}.info h3{font-size:.94rem}.info p{font-size:.812rem}.step{font-size:.75rem}.steps{gap:4px}.pad{padding:14px}.chooser{min-height:27px}.titlegroup{flex-wrap:wrap}.controls .link{font-size:.83rem}.intro h1{font-size:1.75rem}}
+.mirror,.phoneHint{display:none}.entries .cell{scroll-margin-inline:64px 10px}
+@media(max-width:970px){
+  .phoneHint{display:inline}.entries td{vertical-align:bottom}.mirror:not(:empty){display:block;color:#1946ae;font-weight:650;white-space:nowrap;font-size:.82rem;margin:0 auto 5px}
+  .entries th,.entries td.fixed,.entries td.checkmark{vertical-align:middle}
+  .entries td:has(.cell[placeholder="0.000000"]){min-width:119px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{body:has(#print:not(:empty))>*:not(#print){display:none!important}body:has(#print:not(:empty)) #print{display:block!important}body{background:white}.top,footer,button{display:none!important}}
+</style></head><body>
+<header class="top"><div class="wrap bar">
+<a href="#home" class="brand" aria-label="Vector Lab home"><svg viewBox="0 0 40 40" width="39" height="39" aria-hidden="true"><defs><linearGradient id="logo" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#2243bd"/><stop offset="1" stop-color="#456fff"/></linearGradient></defs><rect width="40" height="40" rx="12" fill="url(#logo)"/><path d="M7 23 Q14 3 20 20 T33 17" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round"/><circle cx="28" cy="11" r="3.4" fill="#75f0e1"/></svg>Vector Lab</a>
+<div id="breadcrumbs"></div>
+<div class="row navlinks"><button data-act="guide" class="link" aria-label="Student guide"><i data-icon="book"></i><span>Student guide</span></button><button data-act="work" class="outline"><i data-icon="folder"></i>My work</button></div>
+</div></header>
+<main class="wrap" id="app"></main>
+<footer class="wrap" id="footer"></footer>
+<dialog id="modal" aria-labelledby="mtitle"><div class="modalbar"><h2 id="mtitle"></h2><button data-act="close" class="iconbtn" aria-label="Close"><i data-icon="close"></i></button></div><div id="mbody"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<input type="file" id="restore" accept=".json,application/json" hidden>
+<div id="print"></div>
+<noscript>Please open the lab in a web browser with JavaScript enabled.</noscript>
+<script>"use strict";
+const g=9.81, pi=Math.PI, rad=x=>x*pi/180, sin=Math.sin, cos=Math.cos;
+const L=[
+{
+ title:'1D motion',topic:'A cart on a straight track',slug:'1d-motion',tag:'Kinematics',color:'#65e9ff',
+ question:'Can a cart start with a nonzero speed and still accelerate uniformly?',
+ objective:'Use position and velocity measurements to find the initial velocity and acceleration of a cart.',
+ setup:'The cart crosses x = 0 moving right. A constant horizontal force acts for the selected time. Right is positive. The track is level and drag is negligible.',
+ predict:'If the observation time doubles, will the distance also double? Explain your prediction.',
+ formula:'x = v₀t + ½at²   ·   v = v₀ + at   ·   v̄ = x/t',
+ procedure:['Choose the observation time and start the cart. Each trial begins at the same place with the same initial velocity.','At the stop signal, read the position and instantaneous velocity. Record both readings.','Divide position by elapsed time to find the average velocity. Repeat for all five times.'],
+ values:[1,2,3,4,5], cols:[['Time','s',0],['Position','m',2],['Velocity','m/s',2],['Average velocity','m/s',2,'Divide the measured position by the time.']],
+ graph:[0,2,'m/s²'], fit:'What acceleration does your fitted line give?', infer:(s,b)=>s,unit:'m/s²',hint:'In v = v₀ + at, the coefficient of time gives the acceleration.',
+ discuss:['Use one row to calculate average velocity. Why does it differ from the instantaneous velocity in that row?','Interpret the intercept of the velocity graph. What evidence tells you whether the cart started from rest?'],
+ extra:'Double the initial velocity',compare:'Which part of your velocity graph should change, the slope or the intercept?',
+ model(t,e){const u=e?2.4:1.2,a=1.6,x=u*t+a*t*t/2;return {t,u,a,v:[t,x,u+a*t,x/t]}}
+},
+{
+ title:'2D motion',topic:'Projectile range',slug:'2d-motion',tag:'Kinematics',color:'#ffc477',
+ question:'Can two different launch angles produce the same range?',
+ objective:'Resolve a launch into horizontal and vertical motion and estimate gravitational acceleration from range data.',
+ setup:'The launcher fires at 14.00 m/s. The projectile returns to its launch height. Angles are measured above horizontal. Ignore air resistance.',
+ predict:'Compare shots at 25° and 65°. Which will land farther away, and which will stay in the air longer?',
+ formula:'x = u cos(θ)t   ·   y = u sin(θ)t − ½gt²   ·   R = (u²/g) sin(2θ)',
+ procedure:['Set the launch angle. Keep the speed and landing height fixed.','Launch the ball. Record the flight time and horizontal range when it returns to the launch level.','Calculate sin(2θ) in degree mode. Compare complementary angles and identify the largest measured range.'],
+ values:[15,25,35,45,55,65,75],cols:[['Angle','°',0],['Flight time','s',3],['Range','m',2],['sin(2θ)','',4,'Double the angle before applying sine. Use degrees.']],
+ graph:[3,2,'m'],fit:'Estimate g from the slope.',infer:s=>196/s,unit:'m/s²',hint:'The slope is u²/g. Divide the square of 14.00 m/s by the slope.',
+ discuss:['Compare the ranges and flight times for one pair of complementary angles. Why do some points overlap?','Use the horizontal and vertical launch components to explain why the range peaks near 45°.'],
+ extra:'Raise the speed to 18 m/s',compare:'At the same angle, how does the range ratio compare with the squared speed ratio?',
+ model(angle,e){const u=e?18:14, a=rad(angle),vx=u*cos(a),vy=u*sin(a),t=2*vy/g;return {u,vx,vy,a,t,v:[angle,t,vx*t,sin(2*a)]}}
+},
+{
+ title:'Circular motion',topic:'Centripetal force',slug:'circular-motion',tag:'Forces',color:'#71efc2',
+ question:'How much tension is needed to double a puck’s speed?',
+ objective:'Test the speed dependence of the inward force and infer the mass of the rotating puck.',
+ setup:'A string constrains a puck to a circle of radius 0.800 m on a frictionless horizontal table. The string tension provides the entire horizontal force.',
+ predict:'If speed doubles at fixed radius, by what factor should the string tension change?',
+ formula:'T = t₃/3   ·   v = 2πr/T   ·   F = mv²/r',
+ procedure:['Set the tangential speed. Watch the velocity and inward force directions during three revolutions.','Record the total time for three turns and the tension. Divide the time by three to find the period.','Square the selected speed. Compare the period with 2πr/v before starting the next trial.'],
+ values:[1,2,3,4,5],cols:[['Speed','m/s',0],['Three turns','s',3],['Tension','N',2],['Period','s',3,'Divide the three-turn time by 3.'],['Speed squared','m²/s²',2,'Square the selected speed, not the period.']],
+ graph:[4,2,'kg/m'],fit:'Find the puck’s mass.',infer:s=>.8*s,unit:'kg',hint:'The slope equals m/r. Multiply by the fixed radius of 0.800 m.',
+ discuss:['Choose two speeds in a 2 to 1 ratio. Compare their tensions and show how the ratio tests your prediction.','How can acceleration be nonzero when speed is constant? Describe both vectors at one point on the orbit.'],
+ extra:'Reduce the radius to 0.400 m',compare:'At the same speed, compare tension and period for the two radii.',
+ model(u,e){let r=e?.4:.8,T=2*pi*r/u;return {r,u,t:3*T,v:[u,3*T,.4*u*u/r,T,u*u]}}
+},
+{
+ title:'Static equilibrium',topic:'Newton’s second law at rest',slug:'statics',tag:'Forces',color:'#c4acff',
+ question:'Why does a shallow support cable carry such a large tension?',
+ objective:'Resolve two cable tensions into components and infer the mass of a hanging load from force balance.',
+ setup:'A horizontal cable pulls a small ring left. A second cable pulls up and right at angle θ above horizontal. The suspended load pulls down. The cables and ring have negligible mass. Use g = 9.81 m/s².',
+ predict:'As the inclined cable gets closer to horizontal, what must happen to its tension to support the same weight?',
+ formula:'ΣFₓ = Tᵣ cos(θ) − Tₗ = 0   ·   ΣFᵧ = Tᵣ sin(θ) − mg = 0',
+ procedure:['Choose the cable angle above horizontal. The load remains fixed. Run the static force measurement.','Record the left and right tension readings once the load is fully supported. The ring stays at rest.','Calculate 1/sin(θ) and the right cable’s horizontal component Tᵣ cos(θ) in degree mode. Compare that component with Tₗ.'],
+ values:[20,30,40,50,60,70],cols:[['Cable angle','°',0],['Left tension','N',2],['Right tension','N',2],['1/sin(θ)','',4,'Take the reciprocal of the sine. Do not use inverse sine.'],['Tᵣ cos(θ)','N',2,'Multiply the right tension reading by cosine of the angle in degrees.']],
+ graph:[3,2,'N'],fit:'Find the suspended mass.',infer:s=>s/g,unit:'kg',hint:'The slope gives the weight in newtons. Divide it by 9.81 m/s².',
+ discuss:['Use one angle to check both components of the net force. Show your numbers, including the weight inferred from your graph.','Explain how both cable tensions can change even though the load and its acceleration are unchanged.'],
+ extra:'Increase the load by 50%',compare:'At the same angle, how do both cable tensions scale with load?',
+ model(angle,e){let a=rad(angle),w=(e?4.5:3)*g,R=w/sin(a),H=R*cos(a);return {t:1.5,a,w,v:[angle,H,R,1/sin(a),H]}}
+},
+{
+ title:'Force & acceleration',topic:'Newton’s second law in motion',slug:'dynamics',tag:'Forces',color:'#ff9877',
+ question:'How can one graph reveal both mass and friction?',
+ objective:'Use a moving cart to separate the effect of mass from a constant opposing force.',
+ setup:'At the start of every trial a cart is already moving right at 0.50 m/s. A horizontal pull acts for 2.00 s. Kinetic friction is constant and opposes its motion.',
+ predict:'If the applied pull doubles, must the acceleration also double? Explain how friction affects your prediction.',
+ formula:'a = (v − v₀)/Δt   ·   Fpull − fₖ = ma   ·   Δx = ½(v₀ + v)Δt',
+ procedure:['Set the applied pull. Do not subtract friction from the selected force.','Start the cart. Record the displacement and speed after exactly 2.00 s.','Calculate acceleration using the change in velocity. Check the displacement with the average of the initial and final velocities.'],
+ values:[2,3,4,5,6],cols:[['Applied pull','N',0],['Displacement','m',2],['Final speed','m/s',2],['Acceleration','m/s²',3,'Subtract 0.50 m/s from the final speed, then divide by 2.00 s.']],
+ graph:[3,0,'kg'],fit:'Determine the cart’s mass.',infer:s=>s,unit:'kg',hint:'Rearrange the force balance as Fpull = ma + fₖ. Read the coefficient of a.',
+ discuss:['Show a sample acceleration calculation. Use the intercept to determine the opposing force and its direction.','Use a measured trial to predict the acceleration if friction vanished. How does that compare with the original acceleration?'],
+ extra:'Remove kinetic friction',compare:'Check your prediction at the same pull. How much did the final speed increase?',
+ model(F,e){const t=2,u=.5,f=e?0:.75,a=(F-f)/1.25;return {t,u,a,f,v:[F,u*t+.5*a*t*t,u+a*t,a]}}
+},
+{
+ title:'Work & energy',topic:'A spring and a rough strip',slug:'energy',tag:'Energy',color:'#ffce6e',
+ question:'Where does the spring’s stored energy go?',
+ objective:'Test the work–energy theorem and measure energy dissipated as a cart crosses a rough strip.',
+ setup:'A 0.400 kg cart starts at rest against a compressed ideal spring. After release it leaves the spring at its relaxed position and crosses a 0.400 m rough strip. Only the strip dissipates energy.',
+ predict:'If the compression doubles, by what factor will the spring’s work change? Will the exit kinetic energy change by that same factor?',
+ formula:'Wₛ = ½Fₘₐₓx   ·   K = ½mv²   ·   K = Wₛ − fₖd',
+ procedure:['Set the compression in meters. Release the cart. The gauge retains the initial peak spring force.','Record the peak force and the speed as the cart leaves the strip.','Find the spring work from the triangular area under the force–compression graph. Compute the final kinetic energy from the measured speed.'],
+ values:[.06,.08,.10,.12,.14,.16],cols:[['Compression','m',2],['Peak force','N',2],['Exit speed','m/s',3],['Spring work','J',3,'Use ½ times the peak force times compression.'],['Exit energy','J',3,'Use ½ × 0.400 × the square of the exit speed.']],
+ graph:[3,4,''],fit:'Find the magnitude of the friction force.',infer:(s,b)=>-b/.4,unit:'N',hint:'The vertical intercept is −fₖd. Negate it and divide by the 0.400 m strip length.',
+ discuss:['Calculate the work of the spring and the exit kinetic energy for one trial. Account for the difference, including its sign.','What would the slope and intercept be on a frictionless track? Explain why the measured intercept is an extrapolation.'],
+ extra:'Use a smooth strip',compare:'At the same compression, how much kinetic energy did the rough strip remove?',
+ model(x,e){const k=120,m=.4,omega=Math.sqrt(k/m),ts=pi/(2*omega),u=x*omega,f=e?0:.25,a=f/m,v=Math.sqrt(u*u-2*a*.4),t=ts+.8/(u+v);return {t,ts,omega,u,a,x,v:[x,k*x,v,k*x*x/2,m*v*v/2]}}
+},
+{
+ title:'1D momentum',topic:'Two carts in collision',slug:'momentum',tag:'Momentum',color:'#63e7ed',
+ question:'Does momentum survive a collision that loses kinetic energy?',
+ objective:'Test conservation of signed momentum and distinguish it from conservation of kinetic energy.',
+ setup:'Cart A has mass 0.500 kg and moves right. Cart B has mass 0.800 kg and starts at rest. The level track has negligible external horizontal impulse. The bumpers are partially elastic.',
+ predict:'If A rebounds, is its final momentum positive or negative? What should happen to the total momentum?',
+ formula:'pᵢ = mₐuₐ   ·   p′ = mₐvₐ + mᵦvᵦ   ·   K = ½mₐvₐ² + ½mᵦvᵦ²',
+ procedure:['Set A’s initial speed. Watch both carts before and after contact. Right is positive.','Record both final velocities with their signs. A negative value means the cart is moving left.','Calculate the total momentum before and after contact. Include both carts in the final sum.'],
+ values:[1,1.5,2,2.5,3],cols:[['Speed A before','m/s',1],['Velocity A after','m/s',3],['Velocity B after','m/s',3],['Initial p','kg·m/s',3,'Multiply 0.500 kg by A’s initial speed.'],['Final p','kg·m/s',3,'Add 0.500 times A’s signed final velocity to 0.800 times B’s final velocity.']],
+ graph:[3,4,''],fit:'Find the ratio of final to initial momentum from the slope.',infer:s=>s,unit:'',hint:'For a proportional relationship, the slope is the ratio. Enter a number, not a percentage.',
+ discuss:['For one trial, calculate the total kinetic energy before and after the collision. How much kinetic energy was lost?','Use the slope and intercept to assess momentum conservation. Why is a negative velocity essential in the calculation?'],
+ extra:'Latch the carts together',compare:'Compare the final velocities and the total kinetic energy with those of the partially elastic collision.',
+ model(u,extra){const e=extra?0:.85,A=(.5-.8*e)*u/1.3,B=.5*(1+e)*u/1.3,t=3.3/u;return {u,t,A,B,tc:2/u,v:[u,A,B,.5*u,.5*A+.8*B]}}
+},
+{
+ title:'Rotational motion',topic:'Torque and angular momentum',slug:'rotation',tag:'Rotation',color:'#b5aeff',
+ question:'How does a torque pulse change angular momentum?',
+ objective:'Find a disk’s moment of inertia and test the relation between angular impulse and angular momentum.',
+ setup:'A disk begins at rest on a frictionless axle. A constant tangential force acts at a lever arm of 0.400 m for 1.50 s. The disk then coasts for 1.00 s. Counterclockwise is positive.',
+ predict:'When the torque switches off, what happens to the angular speed and angular momentum?',
+ formula:'τ = rF   ·   α = Δω/Δt   ·   τ = Iα   ·   ΔL = τΔt = IΔω',
+ procedure:['Choose a force. Run the motor pulse, then watch the disk coast with no applied torque.','Record the angular displacement during the pulse and angular speed at cutoff. The encoder counts full turns.','Use only the 1.50 s pulse for α and ΔL. Compute the torque from the lever arm, and check the displacement using ½α(Δt)².'],
+ values:[1,2,3,4,5],cols:[['Force','N',0],['Pulse angle','rad',3],['Cutoff ω','rad/s',2],['Torque','N·m',2,'Multiply 0.400 m by the force.'],['Angular acceleration','rad/s²',2,'Divide the cutoff angular speed by 1.50 s.'],['Change in L','kg·m²/s',2,'Multiply the torque by the 1.50 s pulse duration.']],
+ graph:[4,3,'kg·m²'],fit:'Determine the moment of inertia.',infer:s=>s,unit:'kg·m²',hint:'The coefficient of angular acceleration in τ = Iα is the moment of inertia.',
+ discuss:['Use the fitted inertia and one cutoff speed to compute L. Compare it with the angular impulse in your table.','Explain why the coasting disk keeps turning. Which variable becomes zero at cutoff, angular speed or angular acceleration?'],
+ extra:'Halve the lever arm',compare:'With force and pulse time unchanged, how does halving the lever arm change the angular momentum?',
+ model(F,e){const r=e?.2:.4,tau=r*F,a=tau/.2,dt=1.5,w=a*dt;return {r,a,t:2.5,dt,w,v:[F,.5*a*dt*dt,w,tau,a,tau*dt]}}
+},
+{
+ title:'Fluids',topic:'Buoyancy and displacement',slug:'fluids',tag:'Fluids',color:'#6acbff',
+ question:'Can you measure a liquid’s density without weighing it?',
+ objective:'Use the apparent weight of a submerged block and the overflow volume to estimate fluid density.',
+ setup:'A uniform block weighs 19.62 N in air. Its base area is 100 cm² and its height is 12 cm. A force gauge lowers the block into a full overflow tank. The block never touches the bottom. Use g = 9.81 m/s².',
+ predict:'As more of the block enters the liquid, how will the force gauge reading change? What force accounts for the change?',
+ formula:'Fᵦ = W − T   ·   Fᵦ = ρgV   ·   1 mL = 10⁻⁶ m³',
+ procedure:['Choose an immersion depth. The tank starts at the overflow level each time.','Lower the block and wait for the final static reading. Record the overflow volume in mL and the apparent weight in N.','Convert volume to m³. Subtract the gauge reading from 19.62 N to obtain the upward buoyant force.'],
+ values:[2,4,6,8,10,12],cols:[['Depth','cm',0],['Overflow','mL',0],['Apparent weight','N',3],['Volume','m³',6,'Multiply the number of mL by 0.000001.'],['Buoyant force','N',3,'Subtract the apparent weight from 19.62 N.']],
+ graph:[3,4,'N/m³'],fit:'Estimate the liquid density.',infer:s=>s/g,unit:'kg/m³',hint:'Divide the fitted slope by 9.81 m/s². The graph must use cubic meters.',
+ discuss:['Show one volume conversion and buoyant force calculation. Compare your density with 1,000 kg/m³ for fresh water.','After the block is fully submerged, what would happen to the gauge reading if you lowered it farther without touching the bottom?'],
+ extra:'Use a liquid 20% less dense',compare:'At the same immersion depth, which changes, the displaced volume or the apparent weight?',
+ model(h,e){let V=h*.0001,rho=e?800:1000,B=rho*g*V;return {h,rho,t:2,v:[h,h*100,19.62-B,V,B]}}
+},
+{
+ title:'Waves & oscillations',topic:'A driven string',slug:'waves',tag:'Waves',color:'#78e7b7',
+ question:'Does a faster oscillator make a faster wave?',
+ objective:'Relate a point’s oscillation period to the wavelength of a traveling disturbance and determine its speed.',
+ setup:'A sinusoidal driver produces a steady right-moving transverse wave on a long, uniform string. The string tension and mass per length are fixed. Reflections are absent.',
+ predict:'If the driving frequency doubles, what happens to the period, wavelength and wave speed?',
+ formula:'T = t₅/5   ·   λ = vT   ·   v = fλ   ·   v = √(Fₜ/μ)',
+ procedure:['Set the frequency. Follow the highlighted point for five complete oscillations and compare it with a traveling crest.','Record the time for five cycles and the distance between consecutive crests. The ruler spans 10 m.','Divide the measured time by five. Multiply frequency by wavelength to find the wave speed for each trial.'],
+ values:[1.5,2,2.5,3,4],cols:[['Frequency','Hz',1],['Five cycles','s',4],['Wavelength','m',3],['Period','s',4,'Divide the five-cycle time by 5.'],['Wave speed','m/s',3,'Multiply the selected frequency by the measured wavelength.']],
+ graph:[3,2,'m/s'],fit:'Find the wave speed from your graph.',infer:s=>s,unit:'m/s',hint:'For a wavelength versus period graph, the slope is the propagation speed.',
+ discuss:['Compare the fitted speed with one fλ calculation. Use your data to explain how frequency affects wavelength.','Describe the motion of the marked piece of string and the motion of a crest. Which one travels to the right?'],
+ extra:'Double the string tension',compare:'Compare the new wavelength with the original at the same frequency. Does it change by a factor of 2 or √2?',
+ model(f,e){const u=e?6*Math.SQRT2:6,T=1/f,l=u*T;return {t:5*T,l,f,u,v:[f,5*T,l,T,u]}}
+}];
+L.forEach((l,i)=>l.id=i);
+const fmt=(n,d)=>Number(n).toFixed(d).replace(/^-0(\.0+)?$/,'0$1');
+const short=(n,p=5)=>Math.abs(n)<1e-11?'0':String(Number(n.toPrecision(p)));
+function fitLine(pts){
+ if(pts.length<2)return null;
+ const n=pts.length,x=pts.reduce((a,p)=>a+p[0],0)/n,y=pts.reduce((a,p)=>a+p[1],0)/n;
+ let xx=0,xy=0,yy=0;
+ pts.forEach(([u,v])=>{xx+=(u-x)**2;xy+=(u-x)*(v-y);yy+=(v-y)**2});
+ if(xx<1e-22)return null;
+ let s=xy/xx,b=y-s*x;
+ if(Math.abs(b)<1e-11)b=0;
+ return {s,b,r2:yy<1e-20?null:Math.max(0,Math.min(1,xy*xy/(xx*yy))),n};
+}
+const cleanNumber=x=>String(x??'').trim().replace(/[−–]/g,'-').replace(/,/g,'.');
+function readNum(x){
+ const t=cleanNumber(x);if(!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(t))return NaN;
+ const v=Number(t);return Number.isFinite(v)?v:NaN;
+}
+function mark(l,i,j,entry){
+ const col=l.cols[j],val=readNum(entry);if(!Number.isFinite(val))return false;
+ const exact=l.model(l.values[i],false).v[j];
+ const digit=10**(-col[2]);
+ const tol=col[3]?(l.id===6&&j===4?.0013:l.id===3&&j===4?.011:digit*.85):digit*.501;
+ return Math.abs(val-exact)<tol+1e-10;
+}
+
+"use strict";
+function instrument(l,m,p,mini=false,prefix='live'){
+ const id=l.id,c=l.color,O='#ffab62',A='#66e7ff',Y='#ffd777',G='#73f4c1',P='#c5b3ff',W='#edf6ff',D='#182942',S='#96aecc',R='#ff8d86';
+ const root=prefix+id+'_',url=k=>'url(#'+root+k+')',T=m.t*p,v=m.v;
+ const rect=(x,y,w,h,fill,rx=0,stroke='none',sw=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+ const line=(x,y,X,Y,col=W,sw=2,d='')=>`<path d="M${x} ${y}L${X} ${Y}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-dasharray="${d}" stroke-linecap="round"/>`;
+ const path=(ds,col,sw=2,fill='none',attr='')=>`<path d="${ds}" stroke="${col}" stroke-width="${sw}" fill="${fill}" stroke-linejoin="round" stroke-linecap="round" ${attr}/>`;
+ const circle=(x,y,r,col,stroke='none',sw=1)=>`<circle cx="${x}" cy="${y}" r="${Math.max(0,r)}" fill="${col}" stroke="${stroke}" stroke-width="${sw}"/>`;
+ const poly=(points,col,w)=>path('M'+points.map(pt=>pt.map(a=>a.toFixed(2)).join(' ')).join('L'),col,w);
+ const txt=(x,y,z,col=W,size=20,anchor='middle')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" dominant-baseline="central" fill="${col}" font-weight="600" font-size="${size}" font-family="Arial,sans-serif" paint-order="stroke" stroke="#101d32" stroke-width="3" stroke-linejoin="round">${z}</text>`;
+ const many=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+ const grp=(x,y,a,s,body)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})">${body}</g>`;
+ const arr=(x,y,dx,dy,col,label='',offsetX=0,offsetY=-17)=>{
+  let d=Math.hypot(dx,dy);if(d<3)return '';let h=Math.min(15,d*.35);
+  return grp(x,y,Math.atan2(dy,dx)*180/pi,1,line(0,0,d-h*.65,0,col,4)+path('M'+d+' 0 l-'+h+' '+h*.53+' l'+h*.2+' -'+h*.53+' l-'+h*.2+' -'+h*.53+' z',col,1,col))+(label&&!mini?txt(x+dx*.65+offsetX,y+dy*.65+offsetY,label,col,21):'');
+ };
+ const beacon=(x,y,r,col)=>circle(x,y,r*2.5,col+'12')+circle(x,y,r*1.5,col+'25')+circle(x,y,r,col,'#f5fbffb8',1.6)+circle(x-r*.25,y-r*.31,r*.2,'#fffffff0');
+ const wheel=(x,y,spin)=>grp(x,y,spin,1,circle(0,0,18,'#0a1425','#8194b2',2.5)+circle(0,0,11,url('steel'))+circle(0,0,5,'#263951')+circle(0,-8,2.5,'#ffffff'));
+ const cart=(x,y,col,spin=0,letter='',s=1)=>grp(x,y,0,s,
+   rect(-62,-43,124,23,url('steel'),5)+rect(-69,-47,138,15,col,5)+rect(-62,-29,124,6,'#273957',3)+
+   path('M-49 -49 L-41 -79 Q-39 -84 -34 -84 L34 -84 Q39 -84 41 -79 L49 -49 Z',col,3,col+'cc')+
+   line(-32,-80,33,-80,'#ffffffa0',2)+rect(-23,-73,46,18,'#0f2137',5)+
+   (letter?txt(0,-64,letter,W,16):many(4,i=>rect(-15+i*8,-67,5,7,i===3?'#7393a3':col,1)))+
+   wheel(-39,-18,spin)+wheel(39,-18,spin)+circle(-55,-40,3,W)+circle(55,-40,3,W));
+ const rail=(y,zero=58,width=600,ticks=40)=>rect(22,y,676,14,url('metal'),3)+line(25,y+1,695,y+1,'#c6e4ff',2)+rect(25,y+15,670,14,'#132039',1)+many(ticks+1,i=>line(zero+i*width/ticks,y+1,zero+i*width/ticks,y+(i%5===0?15:7),i%5===0?'#daeaff':'#8ca6c6',1.7));
+ const spin=(x)=>x/18*180/pi;
+ const grad=(k,a,b,vertical=true)=>`<linearGradient id="${root+k}" x1="0" y1="0" x2="${vertical?0:1}" y2="${vertical?1:0}"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+ const tag=(x,y,z,col=c)=>{const width=22+z.length*11;return rect(x-width/2,y-16,width,32,'#0c1a30e8',8,col+'88',1.5)+txt(x,y,z,col,18)};
+ const defs=`<defs>${grad('steel','#e4f1ff','#5d7498')}${grad('metal','#869bba','#263854')}${grad('disc','#465e83','#132037')}${grad('water','#3fbafea6','#1457a99c')}${grad('load',c,'#334c70')}
+ <radialGradient id="${root}bg" cx="50%" cy="64%" r="66%"><stop stop-color="${c}" stop-opacity=".13"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>
+ <pattern id="${root}grid" patternUnits="userSpaceOnUse" width="36" height="36"><path d="M36 0H0V36" stroke="#8095bb" stroke-opacity=".12" stroke-width="1.4" fill="none"/><circle cx="0" cy="0" r="2" fill="#6485b9" opacity=".3"/></pattern></defs>`;
+ let art='';
+ if(id===0||id===4){
+  const x=m.u*T+.5*m.a*T*T,vel=m.u+m.a*T,end=id===0?33:12,sc=493/end,px=mini?(id===0?358:353):111+x*sc, y=mini?265:244,s=mini?1.72:1;
+  art=rail(y,mini?20:111,mini?675:493,mini?42:end*2);
+  if(!mini){
+    for(let i=0;i<=end;i+=id===0?5:2)art+=line(111+i*sc,y,111+i*sc,y+21,W)+txt(111+i*sc,y+39,i===0?'0 m':String(i),S,19);
+    art+=line(111,69,111,y,'#c9deff82',2,'4 7')+txt(111,48,'Start',S,19);
+    if(id===0)art+=many(10,i=>{const a=T*i/10;return circle(111+(m.u*a+m.a*a*a/2)*sc,201,4,c+'b3')});
+  }
+  if(mini&&id===0)art+=many(5,i=>line(128+i%3*31,139+i*21,221-i%2*37,139+i*21,c+(i%2?'c5':'75'),5));
+  if(id===0){
+    const d=mini?154:Math.min(36+vel*10,690-px);
+    art+=arr(px,y-104*s,d,0,c,'v')+(!mini?line(px,y-13,px,y+20,Y,2.5):'');
+  }else{
+    const len=mini?127:35+v[0]*11;
+    art+=arr(px+58*s,y-42*s,Math.min(len,708-px-58*s),0,c,'Pull',-8,-24);
+    if(m.f)art+=arr(px-56*s,y-28*s,-Math.min(mini?93:52,px-56*s-6),0,A,'fₖ',-2,-22);
+    if(!mini)art+=arr(px,y-107,Math.min(35+vel*10,690-px),0,G,'v');
+  }
+  art+=cart(px,y,c,spin(x*sc),'',s);
+ }else if(id===1){
+  const s=mini?23:17.5,ox=mini?142:76,oy=mini?269:284,at=t=>[ox+m.vx*t*s,oy-(m.vy*t-.5*g*t*t)*s];
+  const pts=Array.from({length:70},(_,i)=>at(T*i/69));
+  const [x,y]=at(T);
+  art=line(32,oy,687,oy,'#a8c1df',2)+many(27,i=>line(33+i*25,oy+1,33+i*25,oy+8,'#708aac',2));
+  if(!mini)art+=many(7,i=>txt(ox+i*s*5,oy+26,i===0?'0 m':i*5,S,18));
+  if(mini)art+=path('M'+Array.from({length:50},(_,i)=>at(m.t*i/49).join(' ')).join('L'),'#bfd2eb88',2,'none','stroke-dasharray="6 9"');
+  art+=poly(pts,c,3)+many(13,i=>{const pt=at(m.t*i/12);return i/12<=p?circle(...pt,4,c):''});
+  art+=grp(ox,oy,-v[0],1,rect(-10,-14,63,26,url('steel'),6)+rect(36,-17,10,32,'#405573',3))+circle(ox,oy,18,'#223855',W,2)+circle(ox,oy,7,c)+rect(ox-29,oy+13,58,9,'#708aaa',4);
+  if(!mini&&p<.98){const vy=m.vy-g*T;art+=arr(x,y,m.vx*4.4,0,A,'vₓ')+arr(x,y,0,-vy*4.4,P,'vᵧ',-20,0)}
+  art+=beacon(x,y,mini?17:10,c);
+  if(!mini&&p===1)art+=line(x,oy-35,x,oy+12,c,2)+tag(x,oy-53,'Landing',c);
+ }else if(id===2){
+  const x0=mini?342:354,y0=165,r=mini?114:117*m.r/.8,a=m.u*T/m.r+.29;
+  const x=x0+r*cos(a),y=y0-r*sin(a),d=mini?105:32+m.u*9;
+  art=circle(x0,y0,r,'#71efc20b',c+'66',2)+many(48,i=>circle(x0+r*cos(i*pi/24),y0-r*sin(i*pi/24),i%4===0?3.4:1.9,'#b9d5ec85'));
+  art+=line(x0,y0,x,y,W,2.5)+circle(x0,y0,10,url('steel'))+circle(x0,y0,4,'#15243b');
+  const q=mini?82:Math.min(34+v[2]*3,r-4);
+  art+=arr(x,y,-d*sin(a),-d*cos(a),A,'v',14,9)+arr(x,y,-q*cos(a),q*sin(a),O,'F',17,-12);
+  art+=beacon(x,y,mini?21:14,c);
+  if(!mini)art+=tag(106,287,'r = '+m.r.toFixed(2)+' m',S)+tag(603,287,Math.min(3,Math.floor(3*p))+' / 3 turns',c);
+ }else if(id===3){
+  const x=mini?335:320,y=mini?189:198,lft=mini?137:73,rt=mini?192:166;
+  const ex=x+rt*cos(m.a),ey=y-rt*sin(m.a);
+  for(const [X,Y0] of [[lft,y],[ex,ey]])art+=rect(X-12,Y0-28,24,56,url('metal'),4)+many(3,i=>circle(X,Y0-18+i*18,3.7,'#c3d2e9'));
+  art+=line(lft,y,x,y,W,4)+line(x,y,ex,ey,W,4)+line(x,y,x,y+55,W,4);
+  const sensor=col=>rect(-28,-11,56,22,'#1a2d48',6,col,2)+many(5,i=>rect(-20+8.5*i,-5,5,10,i<=Math.round(p*4)?col:'#58687e',1));
+  art+=grp((x+lft)/2,y,0,1,sensor(A))+grp((x+ex)/2,(y+ey)/2,-v[0],1,sensor(c));
+  art+=rect(x-43,y+52,86,55,url('load'),8,c,2)+rect(x-33,y+58,66,6,'#ffffff64',3)+txt(x,y+82,'mg',W,20)+circle(x,y,14,'#172640',W,5);
+  art+=line(x+17,y,x+112,y,S,1.5,'4 6')+path('M'+(x+66)+' '+y+'A66 66 0 0 0 '+(x+66*cos(m.a))+' '+(y-66*sin(m.a)),O,3);
+  if(!mini)art+=txt(x+107*cos(m.a/2),y-105*sin(m.a/2)-1,v[0]+'°',Y,21)+txt((x+lft)/2,y-32,'Left',A,20)+txt(ex+62,ey+2,'Right',c,20);
+ }else if(id===5){
+  const x=T<m.ts?-m.x*cos(m.omega*T):m.u*(T-m.ts)-.5*m.a*(T-m.ts)**2;
+  const px=mini?412:259+915*x,base=mini?251:232,sc=mini?1.4:.86;
+  const end=Math.min(px,mini?425:259)-61*sc;
+  const begin=mini?145:40,points=[[begin,base-42*sc]];
+  for(let i=0;i<=24;i++)points.push([begin+7+(end-begin-14)*(i+.5)/25,base-42*sc+(i%2?1:-1)*(mini?29:18)]);
+  points.push([end,base-42*sc]);
+  art=rail(base,30,655,50)+rect(begin-18,base-124*sc,20,124*sc,url('metal'),4)+poly(points,c,mini?5:3.3);
+  const rough=mini?469:259,sw=mini?170:366;
+  if(m.a>0)art+=rect(rough,base,sw,10,'#af743b')+many(25,i=>line(rough+i*sw/25,base+8,rough+i*sw/25+6,base+1,c,2));
+  art+=cart(px,base,A,spin(x*915),'',sc);
+  if(!mini)art+=line(259,base+30,625,base+30,S,2)+line(259,base+23,259,base+36,W)+line(625,base+23,625,base+36,W)+txt(442,base+55,m.a?'Rough strip · 0.400 m':'Smooth strip · 0.400 m',c,19)+tag(572,61,T<m.ts?'Spring release':'Free cart',A);
+  if(mini||T<m.ts)art+=arr(px-26,base-108*sc,mini?115:55,0,c,'Fₛ');
+ }else if(id===6){
+  const y=mini?249:242,x1=mini?226:296+85*(T<m.tc?m.u*T-2:m.A*(T-m.tc)),x2=mini?495:434+85*m.B*Math.max(0,T-m.tc),u=T<m.tc?m.u:m.A,w=T<m.tc?0:m.B;
+  art=rail(y)+cart(x1,y,c,spin(x1),'A',mini?1.37:1)+cart(x2,y,O,spin(x2),'B',mini?1.37:1);
+  if(mini)art+=arr(x1-25,90,106,0,A)+many(6,i=>line(362,201,362+cos(i*pi/5)*32,201-sin(i*pi/5)*48,Y,4));
+  else{
+   art+=arr(x1,y-111,(u<0?-1:1)*(28+24*Math.abs(u)),0,c,'vₐ')+(w>0?arr(x2,y-111,Math.min(32+29*w,708-x2),0,O,'vᵦ'):'')+txt(x1,296,'0.500 kg',c,20)+txt(x2,296,'0.800 kg',O,20)+tag(361,43,T<m.tc?'Before contact':Math.abs(m.A-m.B)<1e-8?'Latched':'After contact',W);
+  }
+ }else if(id===7){
+  const x=mini?347:340,y=165,r=122,d=m.r*305,theta=.5*m.a*Math.min(T,m.dt)**2+m.w*Math.max(T-m.dt,0),w=m.a*Math.min(T,m.dt);
+  art=circle(x,y,r+5,'#111c30','#7895ba',2)+circle(x,y,r,url('disc'),c,3);
+  art+=grp(x,y,-theta*180/pi,1,many(8,i=>grp(0,0,i*45,1,rect(22,-7,82,14,'#7181a855',6)))+many(40,i=>grp(0,0,i*9,1,line(108,0,i%5===0?121:115,0,S,2)))+circle(78,0,10,c)+line(0,0,78,0,c,3));
+  art+=circle(x,y,21,'#213354',S,2)+circle(x,y,10,url('steel'));
+  if(T<m.dt)art+=line(x+18,y,x+d,y,'#ede7ff',2,'5 5')+arr(x+d,y,0,-(mini?119:52+v[0]*12),O,'F',22,0)+circle(x+d,y,7,O);
+  art+=path('M'+(x+8)+' '+(y-74)+' A75 75 0 0 0 '+(x-75)+' '+(y+5),A,4)+path('M'+(x-87)+' '+y+'l14 19 9 -21Z',A,1,A);
+  if(!mini)art+=tag(121,60,T<m.dt?'Driven':'Coasting',c)+txt(590,261,'ω',W,25)+txt(590,292,w.toFixed(2)+' rad/s',c,19);
+ }else if(id===8){
+  const y=mini?159:145,x=mini?320:289,sc=8.6,base=y+m.h*sc*(p*p*(3-2*p)),H=12*sc,w=mini?125:94,V=v[1]*p*p*(3-2*p);
+  const left=mini?154:107,right=mini?481:466;
+  art=path(`M${left} 85V292H${right}V${y}H${right+53}`,S,6)+rect(left+4,y,right-left-8,144,url('water'))+
+    rect(x-48,8,96,35,url('metal'),8,S,2)+rect(x-33,14,66,22,'#102038',5)+many(6,i=>rect(x-25+9*i,20,5,10,i<6-3*p?c:'#516280',1))+line(x,43,x,base-H,W,3);
+  art+=rect(x-w/2,base-H,w,H,'#fcad5e',6,'#ffe1a6',2)+many(9,i=>line(x-w/2+9,base-i*10-9,x+w/2-9,base-i*10-9,'#c27738',1.5));
+  art+=rect(x-w/2,y,w,Math.max(0,base-y),'#288ce288',4)+line(left,y,right+53,y,'#8eeaff',3);
+  const bx=right+74;
+  art+=path(`M${bx-42} 192V292H${bx+42}V192`,S,4)+rect(bx-39,289-V/14,78,V/14,url('water'))+many(7,i=>line(bx+17,287-i*14,bx+40,287-i*14,W,1.4));
+  if(p>.01&&p<.98)art+=path(`M${right} ${y-2}H${bx-26}Q${bx} ${y-2} ${bx} 185V${288-V/14}`,c,5);
+  if(!mini)art+=arr(x+76,base,0,-m.h*p*7,G,'Fᵦ',27,4)+txt(bx,313,'Overflow',S,18)+txt(x,313,'Immersion',S,18);
+ }else{
+  const amp=mini?68:62,dx=mini?590:620,x0=mini?65:50,cy=mini?173:169,phase=2*pi*m.f*T;
+  const y=x=>cy-amp*cos(2*pi*x/m.l-phase),X=d=>x0+dx*d/10;
+  const pts=Array.from({length:301},(_,i)=>[X(i/30),y(i/30)]);
+  const index=mini?4:3.2;
+  art=line(x0,cy,x0+dx,cy,S,1.6,'6 6')+poly(pts,c+'33',12)+poly(pts,c,mini?5:3.2)+many(41,i=>circle(X(i/4),y(i/4),mini?4:3,'#d5fff5'));
+  art+=line(X(index),cy-amp-23,X(index),cy+amp+23,'#ffd09d99',2,'4 5')+beacon(X(index),y(index),mini?12:9,O);
+  const crest=((T*m.u)%m.l+m.l)%m.l,first=crest+m.l<=10?crest:crest-m.l;
+  if(!mini){
+    art+=line(x0,273,x0+dx,273,S)+many(11,i=>line(X(i),273,X(i),284,S)+txt(X(i),302,i===10?'10 m':i,S,17));
+    if(first>=0&&first+m.l<10.00001)art+=line(X(first),66,X(first+m.l),66,W,2)+line(X(first),56,X(first),94,S,2)+line(X(first+m.l),56,X(first+m.l),94,S,2)+txt(X(first+m.l/2),45,'λ',W,24);
+  }else art+=arr(302,66,136,0,W);
+ }
+ return `<svg class="instrument" xmlns="http://www.w3.org/2000/svg" viewBox="${mini?'87 0 546 330':'0 0 720 330'}" ${mini?'aria-hidden="true"':'role="img" aria-label="'+l.topic+'. '+l.setup+'"'}>${defs}${rect(0,0,720,330,'#0d1a30')}${rect(0,0,720,330,url('bg'))}${rect(0,0,720,330,url('grid'))}${art}</svg>`;
+}
+
+"use strict";
+const $=name=>document.getElementById(name),esc=x=>String(x??'').replace(/[&"'<>]/g,k=>({'&':'&amp;','"':'&quot;',"'":'&#39;','<':'&lt;','>':'&gt;'}[k]));
+const paths={
+ book:'<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>',
+ folder:'<path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10h18"/>',
+ grid:'<rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/>',
+ close:'<path d="m6 6 12 12M6 18 18 6"/>',check:'<path d="m4 12 5 5L20 6"/>',
+ download:'<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>',
+ upload:'<path d="M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5"/>',
+ play:'<path fill="currentColor" d="M6 4q0-1 1-.5l14 8q1 .5 0 1l-14 8Q6 21 6 20z"/>',pause:'<path stroke-width="4" d="M8 5v14m8-14v14"/>',
+ reset:'<path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/>',
+ pc:'<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/>',
+ pencil:'<path d="M15 5l4 4M4 20l5-1L21 7q1-1 0-2l-2-2q-1-1-2 0L5 15Z"/>',
+ print:'<path d="M6 8V3h12v5M6 17H3V9h18v8h-3M6 14h12v7H6zm11-3h1"/>',
+ chart:'<path d="M3 3v18h18M7 15l4-5 4 1 5-7"/>',
+ lab:'<path d="M9 3v6l-6 9q-1 3 2 3h14q3 0 2-3l-6-9V3M7 3h10M7 14h10"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9h.01"/>',
+ link:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.8 1.8M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.8-1.8"/>',
+ table:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M10 9v11M16 9v11"/>',
+ report:'<path d="M5 3h9l5 5v13H5zM13 3v6h6m-10 4h6m-6 4h5"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
+ next:'<path d="M5 5l10 7-10 7z" fill="currentColor"/><path stroke-width="3" d="M19 5v14"/>'
+};
+const icon=(i,n=18)=>i?`<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none">${paths[i]}</svg>`:'';
+document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=icon(e.dataset.icon));
+const btn=(action,text,ico='',kind='primary',attrs='')=>`<button class="${kind}" data-act="${action}" ${attrs}>${icon(ico)}${text}</button>`;
+const num=n=>String(n+1).padStart(2,'0');
+const heading=c=>c[0]+(c[1]?' ('+c[1]+')':'');
+const valLabel=(n,c)=>fmt(n,c[2])+(c[1]?(c[1]==='°'?'':' ')+c[1]:'');
+const limit=10000,storeKey='vector_lab_undergraduate_1_v1';
+const initial=l=>({r:0,tab:0,run:l.values.map(()=>false),rows:l.values.map(()=>l.cols.map(()=>'')),pred:'',x:'',y:'',fit:false,estimate:'',q1:'',q2:'',ext:'',bonus:null,started:false});
+const fresh=()=>({version:1,student:'',section:'',labs:L.map(initial)});
+let db=fresh(),persistent=true,lab,s,stage=0,focusId=-1;
+let playing=false,progress=0,raf=0,lastTick=0,extra=false,sim,toastTimer,demo=false;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let rate=1,chooseRestore=null;
+function cleanData(d){
+ if(d?.version!==1||!Array.isArray(d.labs)||d.labs.length!==10)throw Error('Invalid backup');
+ const copy=fresh(),st=x=>typeof x==='string'?x.slice(0,limit):'';
+ copy.student=st(d.student).slice(0,90);copy.section=st(d.section).slice(0,90);
+ copy.labs.forEach((c,i)=>{
+   const u=d.labs[i],a=L[i];if(!u||u.rows?.length!==a.values.length||u.run?.length!==a.values.length)throw Error();
+   c.started=!!u.started;c.r=Number.isInteger(u.r)&&a.values[u.r]!==undefined?u.r:0;c.tab=[0,1,2,3].includes(u.tab)?u.tab:0;
+   for(const z of ['q1','q2','pred','ext','estimate'])c[z]=st(u[z]);
+   for(const z of ['x','y'])c[z]=a.cols[Number(u[z])]&&String(Number(u[z]))===u[z]?u[z]:'';
+   c.fit=!!u.fit;
+   c.bonus=Number.isInteger(u.bonus)&&a.values[u.bonus]!==undefined?u.bonus:null;
+   c.run=c.run.map((_,j)=>u.run[j]===true);
+   c.rows=c.rows.map((row,j)=>row.map((_,k)=>st(u.rows[j]?.[k]).slice(0,28)));
+ });return copy;
+}
+try{const d=localStorage.getItem(storeKey);if(d)db=cleanData(JSON.parse(d))}catch{persistent=false}
+function save(){
+ if(persistent)try{localStorage.setItem(storeKey,JSON.stringify(db))}catch{persistent=false;toast('Storage unavailable. Download a backup before closing this page.')}
+}
+function toast(text){$('toast').hidden=false;$('toast').textContent=text;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3500)}
+function openModal(title,html){
+ if(playing)halt();$('mtitle').textContent=title;$('mbody').innerHTML=html;
+ if(!$('modal').open)$('modal').showModal();$('modal').scrollTop=0;
+}
+function closeModal(){$('modal').close()}
+function validRow(l,state,i){return state.run[i]&&l.cols.every((col,j)=>!j||mark(l,i,j,state.rows[i][j]))}
+function completed(l,state){return l.values.filter((_,j)=>validRow(l,state,j)).length}
+function pairs(l,u){
+ if(u.x===''||u.y===''||u.x===u.y)return [];
+ const get=(i,j)=>Number(j)===0?l.values[i]:readNum(u.rows[i][j]);
+ return l.values.map((_,i)=>[get(i,u.x),get(i,u.y),i]).filter(row=>validRow(l,u,row[2]));
+}
+const axesOK=(a,u)=>String(a.graph[0])===u.x&&String(a.graph[1])===u.y;
+function analysis(l,u){
+ const pts=pairs(l,u),fit=fitLine(pts),ready=!!fit&&u.fit&&axesOK(l,u)&&pts.length===l.values.length;
+ const expected=ready?l.infer(fit.s,fit.b):NaN;
+ const ok=ready&&Number.isFinite(expected)&&Math.abs(readNum(u.estimate)-expected)<=Math.max(.0005,Math.abs(expected)*.015);
+ return {pts,fit,ready,expected,ok};
+}
+function steps(l,u){
+ const valid=completed(l,u);
+ return [!!u.pred.trim(),valid===l.values.length,analysis(l,u).ok,!!u.q1.trim()&&!!u.q2.trim()];
+}
+function complete(l,u){return steps(l,u).every(Boolean)}
+const sample=[3,3,2,2,3,4,3,3,4,2],times=[.72,.55,.35,1,.64,.09,.54,.33,1,.73];
+function home(){
+ const ready=L.filter((l,i)=>complete(l,db.labs[i])).length;
+ $('breadcrumbs').innerHTML='<span class="course">Physics I</span>';
+ $('app').innerHTML=`<div class="intro"><div><h1>Physics I Laboratory</h1><p>Run experiments, collect measurements and build your lab reports.</p></div>
+ <div class="progressBox"><div class="spread"><b>Course progress</b><span>${ready} of 10 complete</span></div><div class="segments">${L.map((l,i)=>'<i class="'+(complete(l,db.labs[i])?'on':db.labs[i].started?'part':'')+'"></i>').join('')}</div></div></div>
+ <div class="spread strip"><h2>Experiments</h2><div class="filters" role="group" aria-label="Filter experiments">${['All labs','In progress','Completed'].map((z,i)=>btn('filter',z,'','filter','data-f="'+i+'" aria-pressed="'+(i===0)+'"')).join('')}</div></div>
+ <div class="grid" id="library">${L.map((l,i)=>{
+  const u=db.labs[i],done=complete(l,u),n=completed(l,u),status=done?2:u.started?1:0;
+  return `<a href="#${l.slug}" data-status="${status}" class="tile"><div class="thumb">${instrument(l,l.model(l.values[sample[i]],false),times[i],true,'catalog')}<span class="number">${num(i)}</span></div><div class="info"><h3>${l.title}</h3><p>${l.topic}</p><span class="status s${status}">${status?done?icon('check',16)+'Report ready':numStatus(l,u):icon('table',15)+l.values.length+' trials'}</span></div></a>`;
+ }).join('')}</div><div class="empty" hidden id="empty">No experiments in this view yet. Choose All labs to start.</div>`;
+}
+function numStatus(l,u){return '<span class="inDot"></span>'+(completed(l,u)===l.values.length?'Data collected':completed(l,u)+' of '+l.values.length+' trials')}
+function footer(){
+ $('footer').innerHTML='<div class="row">'+icon('pc',17)+'<span>'+(persistent?'Saved in this browser. Back up your work before changing devices.':'Storage unavailable. Back up your work before leaving.')+'</span></div><div class="row">'+btn('backup','Save backup','download','link')+btn('restore','Restore','upload','link')+'</div>';
+}
+const stageNames=['Procedure','Collect data','Graph & fit','Report'];
+function nav(){
+ const b=steps(lab,s);
+ return stageNames.map((name,i)=>btn('tab','<span>'+(b[i]?icon('check',15):i+1)+'</span>'+name,'','step '+(i===stage?'current ':'')+(b[i]?'done':''),'data-id="'+i+'" '+(i===stage?'aria-current="step"':''))).join('');
+}
+function refreshNav(){if($('tabs'))$('tabs').innerHTML=nav()}
+function labShell(){
+ $('breadcrumbs').innerHTML='<div class="divider"></div><a class="link" href="#home">'+icon('grid',17)+'All labs</a>';
+ document.title=lab.title+' • Vector Lab';
+ $('app').innerHTML=`<div class="labtitle spread"><div class="row titlegroup"><label class="chooser"><span>Lab ${num(lab.id)}</span>${icon('next',13)}<select aria-label="Jump to experiment" id="jump">${L.map((x,i)=>'<option value="'+x.slug+'" '+(lab.id===i?'selected':'')+'>'+num(i)+' · '+x.title+'</option>').join('')}</select></label><h1>${lab.title}</h1></div><div class="row">${/^https?:$/.test(location.protocol)?btn('share','<span>Copy lab link</span>','link','outline','aria-label="Copy lab link"'):''}${btn('reset','','reset','outline','aria-label="Reset this experiment" title="Reset this experiment"')}</div></div><div class="steps" id="tabs">${nav()}</div><div id="page"></div>`;
+}
+function stop(){playing=false;cancelAnimationFrame(raf)}
+function showStage(j,top=true){
+ stop();stage=j;s.tab=j;save();refreshNav();extra=false;rate=1;
+ if(j===0)procedure();
+ if(j===1)collect();
+ if(j===2)graph();
+ if(j===3)report();
+ if(top)scrollTo(0,0);
+}
+function route(){
+ stop();closeModal();const key=location.hash.slice(1).split('/')[0];
+ const i=L.findIndex(l=>l.slug===key);focusId=i;
+ if(i<0){lab=null;s=null;document.title='Vector Lab • Physics I';home()}
+ else{lab=L[i];s=db.labs[i];s.started=true;labShell();showStage(s.tab,false)}
+ footer();scrollTo(0,0)
+}
+function essay(k,label,placeholder,rows=3){
+ return `<label class="essay"><span>${label}</span><textarea rows="${rows}" maxlength="4000" data-text="${k}" placeholder="${placeholder}">${esc(s[k])}</textarea></label>`
+}
+function stepsList(l){return '<ol class="list">'+l.procedure.map(z=>'<li>'+z+'</li>').join('')+'</ol>'}
+function equation(l){return '<div class="formula"><span>Working equations</span><strong>'+l.formula+'</strong></div>'}
+function procedure(){
+ $('page').innerHTML=`<section class="split opening"><div class="surface overview"><div class="preview">${instrument(lab,lab.model(lab.values[sample[lab.id]],false),times[lab.id],false,'intro')}</div>
+ <div class="pad stack"><div class="kicker">${lab.topic}</div><h2>${lab.question}</h2><p>${lab.objective}</p>${equation(lab)}</div></div>
+ <div class="surface pad stack guide"><h2>Experimental setup</h2><p>${lab.setup}</p>${stepsList(lab)}<div class="sectionline"></div>
+ ${essay('pred','<small>Prediction</small>'+lab.predict,'Write your prediction and reasoning…',3)}
+ ${btn('begin','Begin data collection','play','primary wide')}</div></section>`;
+}
+function setupValues(){
+ return lab.values.map((x,i)=>btn('trial',valLabel(x,lab.cols[0]),'','trial '+(validRow(lab,s,i)?'passed':''),'data-id="'+i+'" aria-pressed="'+(i===s.r)+'"')).join('');
+}
+function collect(){
+ const i=s.r;
+ $('page').innerHTML=`<div class="split experiment"><section class="surface machine"><div class="screen">
+ <div class="hud"><span id="runstate"></span><span id="timer"></span></div><div id="scene"></div>
+ <div class="transport">${btn('play','','play','iconbtn','aria-label="Run or pause" id="play"')}${btn('rewind','','reset','iconbtn','aria-label="Rewind"')}<input id="timeline" aria-label="Replay time" type="range" step="1" min="0" max="1000" value="0" disabled>${btn('frame','','next','iconbtn','aria-label="Advance by one step" title="Advance by one step"')}<select id="rate" aria-label="Playback speed">${[.25,.5,1,2].map(n=>'<option '+(n===1?'selected':'')+' value="'+n+'">'+n+'×</option>').join('')}</select></div>
+ </div><div id="sensors" aria-live="polite"></div></section>
+ <section class="surface pad controls stack"><div class="spread"><h2 id="trialLabel">Trial ${i+1} of ${lab.values.length}</h2>${btn('method','Instructions','book','link')}</div>
+ <div><h3>${lab.cols[0][0]}</h3><div id="values">${setupValues()}</div></div>
+ <p id="directive" class="hint"></p>
+ <label class="explore"><input type="checkbox" id="extra"><span><b>Explore</b> · ${lab.extra}</span></label>
+ <div class="push stack tight">${btn('play','Run trial','play','primary wide','id="launch"')}${btn('record','Enter measurements','pencil','outline wide','id="record" disabled')}</div>
+ </section></div>
+ <section class="surface pad notebook" id="data"><div class="spread"><h2>Data table <span class="count" id="nvalid"></span></h2>${btn('csv','Export CSV','download','link')}</div>
+ <p class="subtle" id="tablehelp">Enter numbers only. Match the decimal places shown in each box. Select a trial number to revisit it.<span class="phoneHint"> Swipe the table sideways for more columns.</span></p>
+ ${dataTable()}<p id="tableMsg" role="status" class="feedback" hidden></p>
+ <div class="spread tablebar"><div class="row">${btn('check','Check entries','check','outline')}${btn('nexttrial','Next trial','','outline','id="nextTrial"')}</div>${btn('tograph','Graph my data','chart')}</div></section>`;
+ prepare();
+}
+function dataTable(){
+ let rows=lab.values.map((x,i)=>`<tr data-row="${i}"><th scope="row">${btn('trial',String(i+1),'','rowno','data-id="'+i+'" aria-label="Select trial '+(i+1)+'"')}</th><td class="fixed">${fmt(x,lab.cols[0][2])}</td>${lab.cols.slice(1).map((col,j)=>`<td>${j<2?'<span class="mirror" aria-hidden="true"></span>':''}<input class="cell" data-r="${i}" data-j="${j+1}" aria-label="Trial ${i+1}, ${heading(col)}" value="${esc(s.rows[i][j+1])}" inputmode="${lab.id===6?'text':'decimal'}" autocomplete="off" maxlength="20" spellcheck="false" placeholder="${fmt(0,col[2])}"></td>`).join('')}<td class="checkmark"></td></tr>`).join('');
+ return `<div class="scroll"><table class="entries"><thead><tr><th>Trial</th>${lab.cols.map((col,j)=>'<th><small>'+(j?(col[3]?'Calculate':'Measure'):'Set')+'</small>'+heading(col)+'</th>').join('')}<th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function refreshRows(){
+ const n=completed(lab,s);
+ $('nvalid').textContent=n+' / '+lab.values.length+' checked';
+ document.querySelectorAll('tr[data-row]').forEach((row,i)=>{
+  const ok=validRow(lab,s,i),active=s.r===i;
+  row.classList.toggle('active',active&&!extra);
+  row.querySelector('.checkmark').innerHTML=ok?'<span class="good row">'+icon('check',16)+'Checked</span>':(s.run[i]?'Enter data':'Run first');
+  if(s.run[i]&&!row.dataset.measured){
+    const readings=lab.model(lab.values[i],false).v;
+    row.querySelectorAll('.mirror').forEach((meter,j)=>{meter.textContent=valLabel(readings[j+1],lab.cols[j+1])});
+    row.dataset.measured='yes';
+  }
+  row.querySelectorAll('input').forEach(el=>{el.disabled=!s.run[i];const j=+el.dataset.j;
+    el.classList.toggle('right',ok);if(ok)el.removeAttribute('aria-invalid');
+  });
+  $('values').children[i].classList.toggle('passed',ok);
+ });
+ $('nextTrial').hidden=n===lab.values.length;refreshNav();
+}
+function feedback(z,ok=false){
+ const el=$('tableMsg');el.hidden=!z;el.classList.toggle('success',ok);el.textContent=z;
+}
+function checkRows(){
+ let issue='',total=0;
+ document.querySelectorAll('.cell').forEach(el=>{
+  const i=+el.dataset.r,j=+el.dataset.j,ok=mark(lab,i,j,el.value);
+  if(!s.run[i])return;
+  const needs=!ok&&(i===s.r||el.value.trim()||s.rows[i].some(t=>t));
+  if(needs){el.setAttribute('aria-invalid','true');total++;if(!issue)issue='Trial '+(i+1)+', '+lab.cols[j][0].toLowerCase()+'. '+(lab.cols[j][3]||'Copy the final instrument reading with its sign and units omitted.')}
+  else el.removeAttribute('aria-invalid');
+ });
+ refreshRows();
+ const n=completed(lab,s),full=n===lab.values.length;
+ feedback(issue?issue+(total>1?' Review all '+total+' highlighted cells.':''):full?'All entries checked. You can now fit a graph.':n?'The completed rows agree with the simulation. Run the remaining trials.':'Run a trial, then transfer its readings into the table.',!issue&&n>0);
+}
+function prepare(){
+ stop();sim=lab.model(lab.values[s.r],extra);progress=0;
+ $('timeline').disabled=extra?s.bonus!==s.r:!s.run[s.r];
+ $('values').innerHTML=setupValues();$('extra').checked=extra;
+ $('trialLabel').textContent=extra?'Exploration':'Trial '+(s.r+1)+' of '+lab.values.length;
+ $('directive').innerHTML=extra?'<b>Separate test.</b> '+lab.compare+' This run stays out of your table.':lab.procedure[1];
+ if(!extra&&s.run[s.r]){progress=1;$('directive').textContent='Read both instruments below the animation. Enter the values in row '+(s.r+1)+' and complete the calculated columns.'}
+ if(extra&&s.bonus===s.r)progress=1;
+ updateScene();panelState();refreshRows();feedback('');
+}
+function panelState(){
+ const finished=progress>=1;
+ $('play').innerHTML=icon(playing?'pause':'play',18);
+ const label=playing?'Pause':finished?'Replay':progress>0?'Resume':extra?'Run exploration':lab.id===3?'Measure forces':'Run trial';
+ $('launch').innerHTML=icon(playing?'pause':'play')+label;
+ $('record').disabled=!finished||playing;
+ $('record').innerHTML=extra?icon('check')+'Return to trials':icon('pencil')+'Enter measurements';
+ $('sensors').innerHTML=lab.cols.slice(1,3).map((col,j)=>`<div><span>${col[0]}</span><strong class="${finished?'lit':''}">${finished?fmt(sim.v[j+1],col[2]):'—'} <small>${col[1]}</small></strong></div>`).join('');
+ $('runstate').textContent=playing?'Running':finished?extra?'Exploration complete':'Readings ready':progress>0?'Paused':extra?'Explore mode':'Ready';
+ $('timeline').disabled=!(extra?s.bonus===s.r:s.run[s.r]);
+ $('extra').disabled=playing;
+}
+function updateScene(){
+ $('scene').innerHTML=instrument(lab,sim,progress);
+ $('timer').textContent=lab.id===3?'Static test':fmt(sim.t*progress,3)+' s';
+ $('timeline').value=Math.round(1000*progress);
+ $('timeline').style.setProperty('--at',progress*100+'%');
+}
+function halt(){stop();if($('scene'))panelState()}
+function finishRun(){
+ stop();progress=1;
+ if(extra)s.bonus=s.r;else s.run[s.r]=true;
+ save();updateScene();panelState();refreshRows();
+ if(!extra)$('directive').textContent='Read both instruments below the animation. Record the values in row '+(s.r+1)+' and complete the calculated columns.';
+}
+function frame(now){
+ if(!playing)return;
+ if(now-lastTick>=30){
+  const duration=Math.max(2.15,Math.min(5.4,sim.t));
+  progress=Math.min(1,progress+Math.max(0,now-lastTick)*rate/(1000*duration));lastTick=now;
+  if(progress>=1){finishRun();return}
+  updateScene();
+ }
+ raf=requestAnimationFrame(frame);
+}
+function toggle(){
+ if(playing){halt();return}
+ if(progress===1)progress=0;
+ if(reduced){finishRun();return}
+ playing=true;lastTick=performance.now();panelState();updateScene();
+ const box=$('scene').getBoundingClientRect();if(box.top<0||box.bottom>innerHeight)$('scene').scrollIntoView({block:'center'});
+ raf=requestAnimationFrame(frame);
+}
+function pick(i){
+ s.r=i;save();prepare();
+ if($('scene').getBoundingClientRect().top<0)$('scene').scrollIntoView({block:'center'});
+}
+function nextTrial(){
+ const n=lab.values.length;
+ for(let j=1;j<=n;j++){let i=(s.r+j)%n;if(!validRow(lab,s,i)){extra=false;pick(i);$('launch').focus({preventScroll:true});return}}
+}
+function span(values,nt){
+ let lo=Math.min(0,...values),hi=Math.max(0,...values);
+ if(hi===lo){hi+=1;lo-=1}
+ const d=(hi-lo)/nt,m=10**Math.floor(Math.log10(d)),step=([1,2,2.5,5,10].find(q=>q>=d/m-1e-9)||10)*m;
+ const b=Math.floor(lo/step+1e-8)*step,a=Math.ceil(hi/step-1e-8)*step;
+ const ticks=Array.from({length:Math.round((a-b)/step)+1},(_,i)=>b+i*step);
+ return [b,a,ticks];
+}
+function plot(l,u,narrow=false){
+ const {pts,fit}=analysis(l,u),a=u.x,b=u.y;
+ if(pts.length<2)return '<div class="empty graphEmpty">'+icon('chart',38)+'<h3>'+(a!==''&&b!==''&&a!==b?'Check at least two rows':'Choose two different axes')+'</h3><p>Points appear here from your checked rows.</p></div>';
+ const w=narrow?390:680,h=narrow?328:368,sz=narrow?12.5:15;
+ const x0=narrow?76:94,x1=w-26,y0=h-56,y1=25;
+ let [xmin,xmax,xt]=span(pts.map(pt=>pt[0]),narrow?4:6),[ymin,ymax,yt]=span(pts.map(pt=>pt[1]).concat(u.fit&&fit?[fit.b,fit.b+fit.s*xmax]:[]),5);
+ const X=x=>x0+(x-xmin)*(x1-x0)/(xmax-xmin),Y=y=>y0-(y-ymin)*(y0-y1)/(ymax-ymin);
+ const line=(x,y,z,r,c,sw=1,da='')=>`<line x1="${x}" y1="${y}" x2="${z}" y2="${r}" stroke="${c}" stroke-width="${sw}" stroke-dasharray="${da}"/>`;
+ const txt=(x,y,t,pos='middle',bold=false)=>`<text x="${x}" y="${y}" text-anchor="${pos}" font-size="${sz}" font-family="Arial,sans-serif" font-weight="${bold?600:400}" fill="#2e405d">${esc(t)}</text>`;
+ const tick=x=>Math.abs(x)<1e-10?'0':Math.abs(x)<.01||Math.abs(x)>=1e5?Number(x.toPrecision(3)).toExponential().replace('e+','e'):short(x,5);
+ let svg=xt.map(x=>line(X(x),y0,X(x),y1,'#dbe3ed')+txt(X(x),y0+21,tick(x))).join('')+yt.map(y=>line(x0,Y(y),x1,Y(y),'#dbe3ed')+txt(x0-10,Y(y)+5,tick(y),'end')).join('');
+ svg+=line(x0,y0,x1,y0,'#60718d',1.5)+line(x0,y0,x0,y1,'#60718d',1.5);
+ if(ymin<0&&ymax>0)svg+=line(x0,Y(0),x1,Y(0),'#8c9eb9',1,'4 5');
+ const hLabel=heading(l.cols[a]),vLabel=heading(l.cols[b]);
+ svg+=txt((x0+x1)/2,h-8,hLabel,'middle',true)+'<g transform="translate(17 '+(y0+y1)/2+') rotate(-90)">'+txt(0,0,vLabel,'middle',true)+'</g>';
+ if(u.fit&&fit){
+  let xlow=xmin,xhigh=xmax;
+  if(fit.s!==0){
+   let bounds=[(ymin-fit.b)/fit.s,(ymax-fit.b)/fit.s].sort((x,y)=>x-y);
+   xlow=Math.max(xmin,bounds[0]);xhigh=Math.min(xmax,bounds[1]);
+  }
+  svg+=line(X(xlow),Y(fit.s*xlow+fit.b),X(xhigh),Y(fit.s*xhigh+fit.b),'#e8782a',2.6);
+ }
+ let seen={};
+ for(const [x,y,i] of pts){
+  const key=x+':'+y;seen[key]=(seen[key]||0)+1;
+  svg+='<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="'+(seen[key]>1?8:5.5)+'" fill="'+(seen[key]>1?'none':'#2954d2')+'" stroke="'+(seen[key]>1?'#2954d2':'white')+'" stroke-width="1.8"><title>Trial '+(i+1)+' · '+x+', '+y+'</title></circle>';
+ }
+ return `<svg class="chart" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${vLabel} versus ${hLabel}, ${pts.length} trials"><rect width="100%" height="100%" fill="white"/>${svg}</svg>`;
+}
+function stats(l,u){
+ const {fit}=analysis(l,u);if(!u.fit||!fit)return '';
+ const unit=axesOK(l,u)?l.graph[2]:[(l.cols[u.y][1]||'1'),' / (',(l.cols[u.x][1]||'1'),')'].join('');
+ return '<div class="fitstats">'+[['Slope',short(fit.s),unit],['Intercept',short(fit.b),l.cols[u.y][1]],['R²',fit.r2===null?'N/A':fit.r2.toFixed(5),'']].map(([a,b,c])=>'<div><small>'+a+'</small><b>'+b+'</b> <span>'+c+'</span></div>').join('')+'</div>';
+}
+function axes(l,u){
+ return ['x','y'].map(k=>`<label class="field">${k==='x'?'Horizontal axis (x)':'Vertical axis (y)'}<select id="${k}axis"><option value="">Choose a column</option>${l.cols.map((c,j)=>'<option value="'+j+'" '+(u[k]===String(j)?'selected':'')+'>'+heading(c)+'</option>').join('')}</select></label>`).join('');
+}
+function graph(){
+ const n=completed(lab,s),total=lab.values.length;
+ $('page').innerHTML=`<section class="split graph"><div class="surface pad graphCard stack"><div class="spread"><h2>Scatter plot</h2><span class="count">${n} / ${total} checked</span></div>
+ <div id="plot"></div>
+ <div class="spread"><div class="legend row"><span><i></i>Measurements</span><span id="fitLabel"><i></i>Linear fit</span></div>${btn('svg','Save graph','download','link','id="saveGraph"')}</div>
+ <div id="stats"></div>
+ <div class="row">${btn('collect','Data table','table','outline')}${btn('csv','Export CSV','download','link')}</div></div>
+ <section class="surface pad stack graphOptions"><h2>Build your graph</h2>
+ <p>Plot <b>${lab.cols[lab.graph[1]][0].toLowerCase()}</b> on the vertical axis against <b>${lab.cols[lab.graph[0]][0].toLowerCase()}</b> on the horizontal axis. Use all ${total} trials.</p>
+ ${axes(lab,s)}
+ ${btn('fit','Fit a straight line','chart','primary wide','id="fit"')}
+ <p class="hint" id="fitHint"></p>
+ <div class="sectionline"></div><label class="field">${lab.fit}<span class="withunit"><input id="estimate" autocomplete="off" placeholder="Enter a value" maxlength="25" inputmode="decimal" value="${esc(s.estimate)}"><b>${lab.unit}</b></span></label>
+ <p class="caption">Use at least three significant figures. Aim within 1.5% of the value from your line.</p><details><summary>How do I use the fit?</summary><p>${lab.hint}</p></details>
+ <div id="calcFeedback" role="status"></div><div class="spread">${btn('estimate','Check answer','check','outline')}${btn('report','View report','report')}</div></section></section>`;
+ updatePlot();
+}
+function updatePlot(){
+ const {pts,fit,ready,ok}=analysis(lab,s),n=completed(lab,s);
+ $('plot').innerHTML=plot(lab,s,matchMedia('(max-width: 620px)').matches);
+ $('stats').innerHTML=stats(lab,s);$('fitLabel').hidden=!s.fit||!fit;
+ $('fit').disabled=!fit;$('saveGraph').disabled=pts.length<2;
+ $('fit').innerHTML=icon('chart')+(s.fit?'Remove fitted line':'Fit a straight line');
+ let msg=n<2?'Return to the data table and check at least two complete trials.':s.x===''||s.y===''?'Your graph uses the values you entered. Choose both axes.':s.x===s.y?'Choose two different quantities.':!axesOK(lab,s)?'Check your axes against the instructions above.':!fit?'Use at least two different horizontal values.':n<lab.values.length?'This is a preliminary plot. Complete all remaining trials to finish.':!s.fit?'Fit the line to estimate the slope and intercept.':'All trials plotted. The fit uses ordinary least squares with a free intercept.';
+ if(lab.id===1&&axesOK(lab,s))msg+=' A ring marks overlapping measurements.';
+ $('fitHint').textContent=msg;
+ $('calcFeedback').innerHTML=ok?'<p class="feedback success">Consistent with your fitted line.</p>':'';
+ refreshNav();
+}
+function rawTable(l,u,html=true){
+ const head=['Trial',...l.cols.map(heading)],rows=l.values.map((x,i)=>[String(i+1),fmt(x,l.cols[0][2]),...l.cols.slice(1).map((_,j)=>u.rows[i][j+1]||'')]);
+ if(!html)return [head,...rows].map((r,k)=>r.map(v=>'"'+String(k&&!Number.isFinite(readNum(v))?'':k?cleanNumber(v):v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ return '<div class="scroll"><table class="summary"><thead><tr>'+head.map(v=>'<th>'+esc(v)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+esc(v||'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+function recordText(l,u){
+ if(u.bonus===null)return '';
+ const x=l.values[u.bonus],m=l.model(x,true);
+ return l.extra+'. '+[0,1,2].map(j=>l.cols[j][0]+' '+valLabel(m.v[j],l.cols[j])).join(' · ');
+}
+function legend(l,u){
+ return '<p class="caption">Blue points show student measurements.'+(u.fit&&analysis(l,u).fit?' The orange line shows the least-squares fit.':'')+(l.id===1?' Rings indicate overlapping points.':'')+'</p>'
+}
+function report(){
+ const a=analysis(lab,s);
+ $('page').innerHTML=`<section class="surface pad stack reportPage"><div class="spread"><div><div class="kicker">Student report</div><h2>${lab.topic}</h2></div><div class="row">${btn('saveReport','Download report','download','outline')}${btn('print','Print / PDF','print')}</div></div>
+ <div class="pair"><label class="field">Student name <small>Optional</small><input data-person="student" placeholder="Name" maxlength="90" value="${esc(db.student)}"></label><label class="field">Course or section <small>Optional</small><input data-person="section" maxlength="90" placeholder="Course or section" value="${esc(db.section)}"></label></div>
+ <div class="reportcheck" id="checklist"></div><div class="sectionline"></div>
+ ${essay('pred','<small>Prediction</small>'+lab.predict,'Record your initial thinking…',2)}
+ <div class="spread"><h3>Measurements and calculations</h3>${btn('collect','Edit data','pencil','link')}</div>${rawTable(lab,s)}
+ <div class="spread"><h3>Graph and result</h3>${btn('graph','Edit graph','chart','link')}</div>
+ ${a.pts.length>=2?'<div class="reportPlot">'+plot(lab,s,innerWidth<620)+legend(lab,s)+stats(lab,s)+'</div>':'<p>Complete your graph in Graph &amp; fit.</p>'}
+ <p>${lab.fit} <b>${esc(s.estimate||'Pending')} ${lab.unit}</b></p><div class="sectionline"></div>
+ <h2>Analysis</h2>${lab.discuss.map((q,i)=>essay('q'+(i+1),q,'Cite your measurements and include units…',4)).join('')}
+ <div class="bonus stack"><h3>Optional exploration</h3><p>${recordText(lab,s)||lab.extra+'. Choose Explore on the data collection tab to try it.'}</p>
+ ${essay('ext',lab.compare,'Describe what changed…',2)}${btn('explore','Try the exploration','lab','outline')}</div>
+ <div class="spread"><p class="caption">Submit the downloaded report or a printed PDF through your course site.</p><div class="row">${btn('saveReport','Download report','download','outline')}${btn('print','Print / PDF','print')}</div></div></section>`;
+ checklist();
+}
+function checklist(){
+ const flags=steps(lab,s),done=flags.every(Boolean);
+ $('checklist').innerHTML='<div class="kicker">'+(done?'Report complete':'Draft · finish the remaining steps')+'</div><div class="row">'+flags.map((f,j)=>btn('tab',['Prediction','Data table','Graph and result','Analysis'][j],f?'check':'pencil','link '+(f?'good':''),'data-id="'+j+'"')).join('')+'</div>';
+ refreshNav();
+}
+const printCSS=`
+.paper{font:11pt/1.45 Arial,sans-serif;color:#15243c;max-width:850px;margin:0 auto;overflow-wrap:anywhere}
+.paper *{box-sizing:border-box}.paper .sheet{padding:12px 0}.paper h1{font-size:21pt;margin:0 0 5px;letter-spacing:-.5px}.paper h2{font-size:14pt;color:#244886;margin:16px 0 5px}.paper h3{font-size:11pt;margin:10px 0 6px}.paper p{font-size:10.5pt;margin:5px 0;color:#243955;white-space:pre-wrap}.paper small,.paper .caption{font-size:9pt;color:#425979}
+.paper .stripe{color:#254cc1;font-weight:700;font-size:10pt;border-bottom:2px solid #2958cc;padding-bottom:6px;margin-bottom:10px}
+.paper table{width:100%;white-space:normal;border-collapse:collapse;table-layout:fixed}
+.paper td,.paper th{font-size:8.6pt;padding:5px 3px;text-align:center;color:#16263d;border:1px solid #d0d9e5;overflow-wrap:anywhere}
+.paper th{background:#eaf1fb}.paper .chart{max-width:100%;width:475px;display:block;margin:0 auto}.paper .scroll{overflow:visible;margin:9px 0}
+.paper .fitstats{display:flex;background:#eef4fb;padding:8px;justify-content:space-around}.paper .fitstats div{font-size:9.5pt}.paper .fitstats small{display:block}
+.paper .sheet+.sheet{border-top:1px solid #bacade;margin-top:18px}
+@media print{@page{size:auto;margin:13mm}.paper .sheet+.sheet{break-before:page;margin:0;border-top:0}.paper h2,.paper h3{break-after:avoid}.paper table,.paper svg,.paper tr,.paper .fitstats{break-inside:avoid}.paper{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+`;
+function paper(l,u){
+ const a=analysis(l,u),ans=x=>'<p>'+esc(x||'No response yet.')+'</p>';
+ return `<article class="paper"><section class="sheet"><div class="stripe">VECTOR LAB &nbsp; · &nbsp; PHYSICS I &nbsp; / &nbsp; LAB ${num(l.id)} &nbsp; / &nbsp; ${complete(l,u)?'COMPLETE':'DRAFT'}</div>
+ <h1>${l.title}</h1><p>${esc(db.student||'Name ___________________')} &nbsp; · &nbsp; ${esc(db.section||'Section __________')} &nbsp; · &nbsp; ${new Date().toLocaleDateString('en-US')}</p>
+ <h2>Objective and method</h2><p>${l.objective} ${l.setup}</p>
+ <h2>Measurements</h2>${rawTable(l,u)}<small>${completed(l,u)} of ${l.values.length} trials checked. The graph includes checked trials only.</small>
+ <h2>Graph and fit</h2>${a.pts.length>=2?plot(l,u)+legend(l,u)+stats(l,u):'<p>No graph recorded.</p>'}
+ <h3>${l.fit}</h3><p>${esc(u.estimate||'Pending')} ${l.unit}</p></section>
+ <section class="sheet"><div class="stripe">LAB ${num(l.id)} &nbsp; / &nbsp; ${l.topic.toUpperCase()} &nbsp; / &nbsp; ${esc(db.student)}</div>
+ <h2>Prediction</h2><h3>${l.predict}</h3>${ans(u.pred)}<h2>Analysis</h2>${l.discuss.map((q,i)=>'<h3>'+(i+1)+'. '+q+'</h3>'+ans(u['q'+(i+1)])).join('')}
+ ${u.ext||u.bonus!==null?'<h2>Exploration</h2><p>'+recordText(l,u)+'</p><h3>'+l.compare+'</h3>'+ans(u.ext):''}</section></article>`;
+}
+function download(name,type,content){
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));
+ a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+function work(){
+ openModal('My work','<div class="stack"><p>Progress is stored on this device. Save a backup to continue in another browser. Download individual reports from each lab.</p><div class="row">'+btn('backup','Save backup','download')+btn('restore','Restore work','upload','outline')+'</div><div class="worklist">'+L.map((l,i)=>'<a href="#'+l.slug+'" data-open="'+i+'"><b>'+num(i)+' &nbsp; '+l.title+'</b><span>'+(complete(l,db.labs[i])?'Report ready':completed(l,db.labs[i])+' / '+l.values.length+' trials')+'</span></a>').join('')+'</div></div>');
+}
+function guide(){
+ openModal('Student guide',`<div class="stack"><h3>Complete one lab at a time</h3><ol class="list">
+ <li><b>Procedure.</b> Read the setup and equations. Write a prediction before starting the simulation.</li>
+ <li><b>Collect data.</b> Run each setting. Copy the final sensor readings into the matching row and compute the remaining columns. Use degrees for angles. On narrow screens, blue numbers above the measurement boxes repeat the readings as you scroll across the table. You can enter decimals or scientific notation such as 2e-4.</li>
+ <li><b>Graph &amp; fit.</b> Choose the requested axes. Fit a line to the checked rows and use its slope or intercept to calculate the result.</li>
+ <li><b>Report.</b> Answer both analysis questions. Download your report or print it as a PDF and submit it through your course site.</li></ol>
+ <h3>Reading the instruments</h3><p>The instrument values are ideal simulated measurements rounded to the displayed precision. Keep extra digits in your calculations. Slider time is model time. Playback is slowed down or accelerated for visibility. With reduced motion enabled, runs jump to the final reading. Use the replay slider to inspect the motion.</p>
+ <p>Diagrams use enlarged objects and arrows. Take measurements from the instruments. The optional Explore setting changes one condition without altering your main table.</p>
+ <h3>Protect your work</h3><p>No account is required. This lab does not send responses to your instructor. My work lets you save and restore a backup. On shared computers, save a backup and clear your local work before leaving.</p>
+ ${btn('clear','Clear all local work','reset','outline')}</div>`);
+}
+function confirmBox(title,note,action,proceed){
+ openModal(title,'<div class="stack"><p>'+note+'</p><div class="row">'+btn('close','Cancel','','outline')+btn(action,proceed)+'</div></div>');
+}
+function destination(i){
+ if(i===focusId){closeModal();showStage(db.labs[i].tab)}else location.hash=L[i].slug;
+}
+const filename=()=> 'Lab-'+num(lab.id)+'-'+lab.slug;
+document.addEventListener('click',async e=>{
+ const tile=e.target.closest('[data-open]');
+ if(tile){e.preventDefault();destination(+tile.dataset.open);return}
+ const b=e.target.closest('[data-act]');if(!b)return;
+ const action=b.dataset.act;
+ switch(action){
+  case 'close':closeModal();break;
+  case 'guide':guide();break;
+  case 'work':work();break;
+  case 'filter':{
+    document.querySelectorAll('.filter').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    document.querySelectorAll('.tile').forEach(x=>x.hidden=b.dataset.f!=='0'&&b.dataset.f!==x.dataset.status);
+    $('empty').hidden=!!document.querySelector('.tile:not([hidden])');break;
+  }
+  case 'method':openModal('Procedure · '+lab.title,'<div class="stack"><p>'+lab.setup+'</p>'+stepsList(lab)+equation(lab)+'<h3>Calculation hints</h3>'+lab.cols.slice(3).map(c=>'<p><b>'+c[0]+'</b> &nbsp; '+c[3]+'</p>').join('')+btn('close','Continue experiment')+'</div>');break;
+  case 'tab':showStage(+b.dataset.id);break;
+  case 'begin':case 'collect':showStage(1);break;
+  case 'explore':showStage(1);extra=true;prepare();break;
+  case 'play':toggle();break;
+  case 'rewind':stop();progress=0;panelState();updateScene();break;
+  case 'frame':stop();progress=Math.min(1,progress+.05);if(progress>=1)finishRun();else{updateScene();panelState()}break;
+  case 'trial':pick(+b.dataset.id);break;
+  case 'nexttrial':nextTrial();break;
+  case 'record':{
+    if(extra){extra=false;prepare();break}
+    const row=document.querySelector('tr.active'),cells=[...row.querySelectorAll('.cell')];
+    const el=cells.find(a=>!mark(lab,s.r,+a.dataset.j,a.value))||cells[0];
+    $('data').scrollIntoView({block:'nearest'});el.focus({preventScroll:true});
+    el.scrollIntoView({block:'nearest',inline:'center'});el.select();break;
+  }
+  case 'check':checkRows();break;
+  case 'tograph':if(completed(lab,s)<2){checkRows();$('tableMsg').scrollIntoView({block:'nearest'})}else showStage(2);break;
+  case 'graph':showStage(2);break;
+  case 'fit':s.fit=!s.fit;s.estimate='';$('estimate').value='';save();updatePlot();if(s.fit&&matchMedia('(max-width:970px)').matches)$('plot').scrollIntoView({block:'center'});break;
+  case 'estimate':{
+   const a=analysis(lab,s);
+   $('calcFeedback').innerHTML='<p role="status" class="feedback '+(a.ok?'success':'')+'">'+(!a.ready?'Check all trials, choose the requested axes and fit the line first.':a.ok?'Consistent with your fitted line.':!s.estimate.trim()?'Enter your result, omitting the units.':'Try again. '+lab.hint)+'</p>';break;
+  }
+  case 'report':showStage(3);break;
+  case 'csv':download(filename()+'-data.csv','text/csv;charset=utf-8','\uFEFF'+rawTable(lab,s,false));break;
+  case 'svg':download(filename()+'-graph.svg','image/svg+xml;charset=utf-8',plot(lab,s).replace('<svg ','<svg width="680" height="368" '));break;
+  case 'saveReport':download(filename()+'-report.html','text/html;charset=utf-8','<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(lab.title)+' report</title><style>'+printCSS+'</style></head><body>'+paper(lab,s)+'</body></html>');break;
+  case 'print':$('print').innerHTML='<style>'+printCSS+'</style>'+paper(lab,s);window.print();break;
+  case 'backup':download('Vector-Lab-Backup.json','application/json',JSON.stringify(db));break;
+  case 'restore':$('restore').value='';$('restore').click();break;
+  case 'import':if(chooseRestore){db=chooseRestore;chooseRestore=null;save();route();toast('Backup restored.')}break;
+  case 'reset':confirmBox('Reset '+lab.title+'?','This removes your data and responses for this experiment only. Save a backup first if you want a copy.','resetthis','Reset this lab');break;
+  case 'resetthis':db.labs[focusId]=initial(lab);save();route();break;
+  case 'clear':confirmBox('Clear all local work?','This removes local work from all ten experiments, including any student details. Downloaded backups stay on your device.','clearall','Clear all local work');break;
+  case 'clearall':db=fresh();save();closeModal();if(focusId>=0)location.hash='home';else route();break;
+  case 'share':{
+   const url=location.origin+location.pathname+'#'+lab.slug;
+   try{await navigator.clipboard.writeText(url);toast('Lab link copied. Your responses stay private.')}
+   catch{openModal('Copy lab link','<label class="field">Only the experiment is shared.<input readonly id="copybox" value="'+esc(url)+'"></label>');$('copybox').select()}
+   break;
+  }
+ }
+});
+document.addEventListener('input',e=>{
+ const a=e.target;
+ if(a.id==='timeline'){stop();progress=+a.value/1000;updateScene();panelState();return}
+ if(a.matches('.cell')){
+  const i=+a.dataset.r,j=+a.dataset.j;s.rows[i][j]=a.value;
+  a.removeAttribute('aria-invalid');feedback('');refreshRows();
+ }else if(a.dataset.text){s[a.dataset.text]=a.value;if(stage===3)checklist();else refreshNav()}
+ else if(a.dataset.person)db[a.dataset.person]=a.value;
+ else if(a.id==='estimate'){s.estimate=a.value;$('calcFeedback').textContent='';refreshNav()}
+ else return;
+ save();
+});
+document.addEventListener('change',async e=>{
+ const a=e.target;
+ if(a.id==='jump')location.hash=a.value;
+ if(a.id==='extra'){extra=a.checked;prepare()}
+ if(a.id==='rate')rate=+a.value;
+ if(a.id==='xaxis'||a.id==='yaxis'){s[a.id[0]]=a.value;s.fit=false;s.estimate='';$('estimate').value='';save();updatePlot()}
+ if(a.id==='restore'&&a.files[0]){
+  try{if(a.files[0].size>2000000)throw Error();chooseRestore=cleanData(JSON.parse(await a.files[0].text()));confirmBox('Restore this backup?','This replaces the current browser’s work for all ten experiments.','import','Restore backup')}
+  catch{openModal('Could not restore','<p>Select a valid Vector Lab backup file in JSON format.</p>')}
+ }
+});
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('.cell')&&e.key==='Enter'){
+  e.preventDefault();const next=e.target.closest('td').nextElementSibling.querySelector('input');if(next){next.focus();next.scrollIntoView({block:'nearest',inline:'center'});next.select()}else checkRows()
+ }
+});
+$('modal').addEventListener('click',e=>{if(e.target===$('modal')){const b=$('modal').getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)closeModal()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)halt()});
+window.addEventListener('afterprint',()=>{$('print').innerHTML=''});
+window.addEventListener('beforeprint',()=>{if(lab&&stage===3)$('print').innerHTML='<style>'+printCSS+'</style>'+paper(lab,s)});
+window.addEventListener('hashchange',route);
+window.addEventListener('resize',()=>{if($('plot'))$('plot').innerHTML=plot(lab,s,innerWidth<620)});
+route();
+</script></body></html>
