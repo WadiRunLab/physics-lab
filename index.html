@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Ten interactive physics experiments with simulated instruments, data tables, graphing, and individual lab reports.">
+<meta name="description" content="Eighteen interactive physics experiments with simulated instruments, data tables, graphing, and individual lab reports.">
 <meta name="theme-color" content="#f5f7fb"><meta name="color-scheme" content="light">
-<title>Vector Lab • Physics I</title>
+<title>Vector Lab • Physics I &amp; II</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%232956dd'/%3E%3Cpath d='M7 22Q15 4 21 20T34 15' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
 <style>:root{--bg:#f5f7fb;--paper:#fff;--title:#132038;--ink:#263750;--muted:#596b84;--blue:#2453d1;--border:#dfe5ee;--soft:#edf2fc;--green:#087858;--tint:#e5f7ef;--r:17px;--shadow:0 2px 5px #192d5206,0 7px 21px #192d5203}
 *{box-sizing:border-box}
@@ -44,12 +44,12 @@ i[data-icon]{display:inline-flex;font-style:normal}.link{color:#445572;min-heigh
 .intro p{margin-top:10px;font-size:1.075rem;color:#5b6c84}
 .progressBox{min-width:263px;max-width:320px;width:23%;align-self:center;padding-top:6px}
 .progressBox .spread{font-size:.883rem;color:#596983}
-.progressBox b{color:#273b5b}.segments{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:10px}
+.progressBox b{color:#273b5b}.segments{display:grid;grid-template-columns:repeat(18,1fr);gap:4px;margin-top:10px}
 .segments i{height:7px;background:#dce3f0;border-radius:3px}.segments .on{background:var(--blue)}.segments .part{background:#9cb6fd}
 .strip{margin-bottom:18px}.strip h2{font-size:1.28rem}.filters{gap:2px;border-radius:11px;background:#e8edf5;padding:4px;min-height:41px}
 .filter{padding:8px 15px;border-radius:8px;color:#5e6d86;font-size:.88rem;min-height:32px}
 .filter:hover{color:#192d4a}
-.filter[aria-pressed=true]{box-shadow:0 1px 4px #17304d18;background:white;color:var(--blue)}
+.filter[aria-current=page]{box-shadow:0 1px 4px #17304d18;background:white;color:var(--blue)}
 .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:23px 20px}
 .tile{display:flex;flex-direction:column;border:1px solid var(--border);background:white;box-shadow:var(--shadow);border-radius:var(--r);overflow:hidden;position:relative;isolation:isolate}
 .thumb{position:relative;aspect-ratio:1.72;overflow:hidden;background:#0d1a30}
@@ -178,6 +178,14 @@ dialog::backdrop{background:#07182d8c;backdrop-filter:blur(4px)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{body:has(#print:not(:empty))>*:not(#print){display:none!important}body:has(#print:not(:empty)) #print{display:block!important}body{background:white}.top,footer,button{display:none!important}}
+
+.progressFilter{display:flex;align-items:center;gap:10px;font-weight:560;color:#465b78;font-size:.905rem}
+.progressFilter select{font-weight:550;min-height:40px;background-color:white;padding-top:6px;padding-bottom:6px}
+.filters a{display:flex;align-items:center;justify-content:center;line-height:1.34}
+@media(min-width:1200px){.extended{grid-template-columns:repeat(4,minmax(0,1fr))}.extended .thumb{aspect-ratio:1.92}}
+@media(max-width:700px){.strip .filters{margin-left:0}.progressFilter>span{display:none}.filters{width:auto;flex:1}.filters a{flex:1;white-space:nowrap;padding-inline:5px}.strip{gap:9px}}
+@media(max-width:515px){.filters{width:100%;flex:auto}.progressFilter{justify-content:space-between;width:100%;font-size:.85rem}.progressFilter>span{display:block}.progressFilter select{font-size:.88rem;min-height:34px}.segments{gap:3px}.intro{padding-bottom:16px}}
+@media(max-width:400px){.titlegroup h1{overflow-wrap:anywhere}.info h3{font-size:.91rem;overflow-wrap:anywhere}.filters a{font-size:.795rem}}
 </style></head><body>
 <header class="top"><div class="wrap bar">
 <a href="#home" class="brand" aria-label="Vector Lab home"><svg viewBox="0 0 40 40" width="39" height="39" aria-hidden="true"><defs><linearGradient id="logo" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#2243bd"/><stop offset="1" stop-color="#456fff"/></linearGradient></defs><rect width="40" height="40" rx="12" fill="url(#logo)"/><path d="M7 23 Q14 3 20 20 T33 17" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round"/><circle cx="28" cy="11" r="3.4" fill="#75f0e1"/></svg>Vector Lab</a>
@@ -361,6 +369,119 @@ function mark(l,i,j,entry){
 }
 
 "use strict";
+// Positive image distance is on the real-image side of each optical element.
+function optics(u,f,h,mirror){
+ const v=f*u/(u-f),mag=-v/u;
+ return {u,f,h,mirror,mag,t:3.1,v:mirror?[u,v,h*mag,1/u,1/v,mag]:[u,v,h*mag,mag,f]};
+}
+L.push({
+ title:'Measurements & density',topic:'A balance and a graduated cylinder',slug:'density',tag:'Measurement',color:'#5ee1ee',mode:'Displacement test',
+ question:'Can you identify a material from irregular pieces of it?',
+ objective:'Measure the mass and displaced volume of six metal samples. Compare individual densities with the slope of the mass–volume graph.',
+ setup:'Each numbered sample is a different size and comes from the same metal. A balance reads to 0.01 g. The cylinder starts at V₁ = 40.0 mL and reports the final level V₂ to 0.1 mL. Each sample sinks completely without trapping air. One mL equals one cm³.',
+ predict:'If another sample has twice the volume, what should happen to its mass and density? Explain.',
+ formula:'V = V₂ − V₁   ·   ρ = m/V   ·   m = ρV',
+ procedure:['Choose a sample. Watch the balance hold its dry mass reading as the sample moves to the cylinder.','Read the retained mass and final water level. The level indicator marks the bottom of the meniscus. The cylinder resets to 40.0 mL on each run.','Subtract the initial level to get the sample volume in cm³. Calculate the density in g/cm³ and repeat for all six pieces.'],
+ values:[1,2,3,4,5,6],cols:[['Sample','',0],['Mass','g',2],['Final level','mL',1],['Volume','cm³',1,'Subtract 40.0 mL from the final reading. One mL equals one cm³.'],['Density','g/cm³',3,'Divide mass by the volume displaced by the sample.']],
+ graph:[3,1,'g/cm³'],fit:'Find the density from the fitted line.',infer:s=>s,unit:'g/cm³',hint:'The change in mass per unit change in volume gives the density.',
+ discuss:['Show a sample calculation. Which candidate fits your graph best, a metal of density 2.70, 7.87 or 8.96 g/cm³? Cite your slope and its units.','Suppose every mass reading is 5.00 g too high. Predict how the intercept, the slope and an individual mass-to-volume ratio will change.'],
+ extra:'Add a +5.00 g balance offset',compare:'Which sample has the largest error in its calculated density? Compare the smallest and largest pieces.',
+ model(i,e){const V=[5.4,8.1,11.7,15.6,20.2,24.5][i-1],off=e?5:0,m=2.7*V+off;return {V,off,t:3.5,v:[i,m,40+V,V,m/V]}}
+},{
+ title:'Mirrors',topic:'Images in a curved mirror',slug:'mirrors',tag:'Optics',color:'#8cc6ff',mode:'Ray tracing',signed:true,
+ question:'Where does a concave mirror form an image the same size as the object?',
+ objective:'Trace two reflected rays, determine the focal length and relate image orientation to magnification.',
+ setup:'A 3.00 cm arrow stands in front of an ideal concave mirror. Use the paraxial approximation. Measure object distance u and image distance v from the mirror. Distances in front are positive. Heights above the axis are positive. F marks the focus and C the center of curvature.',
+ predict:'As the arrow approaches the focal point from beyond it, will its real image get larger or smaller? Where will it move?',
+ formula:'1/f = 1/u + 1/v   ·   M = hᵢ/hₒ = −v/u',
+ procedure:['Select an object distance. Follow the parallel ray and the ray that strikes the mirror at its vertex.','Read the signed image distance and height where the reflected rays meet. A downward image has negative height.','Compute both reciprocal distances in cm⁻¹ and the signed magnification from the measured height. Find the setting with |M| = 1.'],
+ values:[18,20,24,30,36,48],cols:[['Object distance','cm',0],['Image distance','cm',2],['Image height','cm',3],['1/u','cm⁻¹',5,'Divide 1 by the object distance in cm.'],['1/v','cm⁻¹',5,'Divide 1 by the image distance in cm.'],['Magnification','',3,'Divide the signed height by 3.00 cm.']],
+ graph:[3,4,''],fit:'Find the mirror’s focal length.',infer:(s,b)=>1/b,unit:'cm',hint:'Write 1/v = −1/u + 1/f. The vertical intercept is the reciprocal of the focal length.',
+ discuss:['Compare the fitted slope with the mirror equation. Which trial produces an equal-size image? Relate its object distance to the focal length.','For a different trial, compare hᵢ/hₒ with −v/u. Explain the sign and whether a screen could capture the image.'],
+ extra:'Switch to a convex mirror',compare:'Where do the dashed extensions meet? Compare the signs of image distance and height with the concave case.',
+ model(u,e){return optics(u,e?-12:12,3,true)}
+},{
+ title:'Lenses',topic:'Real and virtual images',slug:'lenses',tag:'Optics',color:'#aaacff',mode:'Ray tracing',signed:true,
+ question:'How does a converging lens switch from a projector to a magnifier?',
+ objective:'Locate real and virtual images, measure signed magnification and infer focal length from a straight-line fit.',
+ setup:'A 2.00 cm arrow stands to the left of an ideal thin converging lens. Light travels left to right. Object distance u is positive. Image distance v is positive to the right and negative to the left. Positive heights point up. F marks each focal point.',
+ predict:'When the object moves closer to the lens than its focal length, on which side will you see the image? Predict its orientation.',
+ formula:'1/f = 1/u + 1/v   ·   M = hᵢ/hₒ = 1 − v/f',
+ procedure:['Choose a distance and trace the ray through the optical center and the ray parallel to the axis. Dashed lines extend the outgoing rays backward.','Read the image distance and height, including signs. A virtual image lies at the intersection of the backward extensions.','Calculate M from the signed image height and f = uv/(u + v) for each row. Compare the 8 cm and 15 cm cases.'],
+ values:[6,8,15,18,20,30],cols:[['Object distance','cm',0],['Image distance','cm',3],['Image height','cm',3],['Magnification','',3,'Divide the signed image height by 2.00 cm.'],['Focal length','cm',2,'Use uv/(u + v) with signed v. Keep the negative signs for a virtual image.']],
+ graph:[1,3,'cm⁻¹'],fit:'Determine the focal length from the slope.',infer:s=>-1/s,unit:'cm',hint:'The slope of M versus v is −1/f. Take the negative reciprocal.',
+ discuss:['Compare the 8 cm and 15 cm trials. Give the image distance, orientation and magnification in each case. Which image can you project on a screen?','Use one real and one virtual image to calculate f. How do the results compare with your fitted value? Explain why a trial at u = f is omitted.'],
+ extra:'Switch to a diverging lens',compare:'Compare the image for the same object position. Can this lens make a real image of a single real object?',
+ model(u,e){return optics(u,e?-10:10,2,false)}
+},{
+ title:'Ohm’s law',topic:'Resistance from a circuit',slug:'ohms-law',tag:'Electricity',color:'#f3bd69',mode:'DC circuit',
+ question:'Which voltage belongs in Ohm’s law for one resistor?',
+ objective:'Measure the potential difference across an unknown resistor and the current through it to determine its resistance.',
+ setup:'A variable DC supply drives an unknown ohmic resistor in series with a 20.0 Ω resistor. Temperature stays fixed. The ideal ammeter is in series. The ideal voltmeter connects across only the unknown resistor. Moving dots show conventional current.',
+ predict:'Will the voltmeter read the full supply voltage? Predict what happens to the current when you double the supply voltage.',
+ formula:'V = IR   ·   I (A) = I (mA)/1000   ·   P = VI',
+ procedure:['Set the supply voltage and close the circuit by running a trial. Trace the ammeter and voltmeter connections.','Copy the current in mA and the voltage across the unknown resistor. Use the voltmeter reading for the unknown resistor.','Convert current to amperes. Find the resistance and the power dissipated in the unknown resistor at each setting.'],
+ values:[1.2,2.4,3.6,4.8,6.0,7.2],cols:[['Supply','V',1],['Ammeter','mA',2],['Resistor voltage','V',3],['Current','A',4,'Divide the current in mA by 1000.'],['Resistance','Ω',2,'Divide the voltmeter reading by current in amperes.'],['Power','W',3,'Multiply resistor voltage by current in amperes.']],
+ graph:[3,2,'Ω'],fit:'What is the unknown resistance?',infer:s=>s,unit:'Ω',hint:'Use the slope of resistor voltage against current in amperes.',
+ discuss:['Choose a trial. Use the ammeter reading to calculate the voltage drop across the 20.0 Ω resistor. Check that the two drops add to the supply voltage.','Use two trials to test whether resistance stays constant. What happens to the power in the unknown resistor when the current doubles?'],
+ extra:'Bypass the 20.0 Ω series resistor',compare:'At the same supply voltage, how do the current and the unknown resistor’s voltage change? Does its resistance change?',
+ model(U,e){const R=100,R0=e?0:20,I=U/(R+R0);return {R0,I,t:2.45,v:[U,I*1000,I*R,I,R,I*I*R]}}
+},{
+ title:'Coulomb’s law',topic:'Forces between point charges',slug:'coulombs-law',tag:'Electricity',color:'#fa9c8d',mode:'Force sensors',signed:true,
+ question:'Does a larger charge exert a larger force on its partner?',
+ objective:'Test the inverse-square law, compare the two interaction forces and determine an unknown charge.',
+ setup:'Two stationary point charges are held on a horizontal line in vacuum. A is +2.00 μC on the left. B is positive on the right. The sensors report the electric force on each charge, excluding support forces. Right is positive. Use k = 8.99 × 10⁹ N·m²/C².',
+ predict:'If the separation doubles, what happens to each force? Would the two force magnitudes differ if the charges were unequal?',
+ formula:'F = k|qₐqᵦ|/r²   ·   Fₐₓ = −Fᵦₓ   ·   1 μC = 10⁻⁶ C',
+ procedure:['Select the center-to-center separation. Watch the force arrows as the instruments settle.','Read both signed electric forces in newtons. The sign tells you whether each force points left or right.','Convert separation to meters before calculating 1/r² and the product Fᵦₓr². Compare settings with a twofold change in distance.'],
+ values:[10,12,15,20,25,30],cols:[['Separation','cm',0],['Force on A','N',4],['Force on B','N',4],['1/r²','m⁻²',4,'Divide cm by 100, square the result and take its reciprocal.'],['Fᵦₓr²','N·m²',5,'Multiply the signed force on B by the square of the separation in meters.']],
+ graph:[3,2,'N·m²'],fit:'Find the charge on B in microcoulombs.',infer:s=>1e6*s/(8.99e9*2e-6),unit:'μC',hint:'Divide the slope by k × (2.00 × 10⁻⁶ C), then multiply by 10⁶ to convert C to μC.',
+ discuss:['Compare the forces at 10 cm and 20 cm. Use their ratio and your last column to test the proposed distance law.','Add the two signed electric forces for one trial. Explain your result using Newton’s third law and indicate why each charge still needs a support.'],
+ extra:'Reverse the sign of charge B',compare:'Which arrows reverse? Compare the force magnitudes and the sign of the graph slope you would expect.',
+ model(d,e){const r=d/100,F=8.99e9*2e-6*(e?-3e-6:3e-6)/(r*r);return {r,neg:e,t:2.3,v:[d,-F,F,1/(r*r),F*r*r]}}
+},{
+ title:'Electric field',topic:'A map of electric potential',slug:'electric-field',tag:'Electricity',color:'#66e9ca',mode:'Probe scan',
+ question:'Can you find the electric field with a voltmeter?',
+ objective:'Map potential between parallel plates. Compare the field from the potential gradient with the field from the force on a test charge.',
+ setup:'Two parallel plates are 10.0 cm apart. The left plate at x = 0 is at +120 V and the right plate is grounded. Ignore edge effects. A +2.00 μC test charge is held at each position. Assume it does not disturb the field. Right is positive.',
+ predict:'Where is the force on the probe greatest, near the left plate, midway across or near the right plate? How does the potential vary?',
+ formula:'Eₓ = −ΔV/Δx   ·   Eₓ = Fₓ/q   ·   1 V/m = 1 N/C',
+ procedure:['Choose a position measured from the left plate. Watch the probe move to that position. The arrows show the field direction.','Read the local potential relative to ground and the electric force on the probe in mN.','Convert the position to meters. Divide the force in newtons by the probe charge in coulombs to get the local field.'],
+ values:[1,2,4,6,8,9],cols:[['Position','cm',0],['Potential','V',1],['Probe force','mN',3],['Distance','m',3,'Divide the position in centimeters by 100.'],['Field','N/C',1,'Multiply the force in mN by 0.001, then divide by 0.000002 C.']],
+ graph:[3,1,'V/m'],fit:'Find the signed x-component of the electric field.',infer:s=>-s,unit:'V/m',hint:'Take the negative of the potential-versus-distance slope. Positive points to the right.',
+ discuss:['From two points, calculate the potential gradient and the electric field. Compare with Fₓ/q for one of those positions.','How can the local potential change while the electric force stays constant? Use your slope and force readings as evidence.'],
+ extra:'Replace the probe with −2.00 μC',compare:'Which quantities reverse when you reverse the probe charge? Compare potential, electric field and force at one position.',
+ model(d,e){const x=d/100,E=120/.1,q=e?-2e-6:2e-6;return {x,q,t:2.5,v:[d,120-E*x,q*E*1000,x,E]}}
+},{
+ title:'Nuclear isotopes',topic:'Carbon dating and half-life',slug:'isotopes',tag:'Nuclear physics',color:'#93dea7',mode:'Decay clock',
+ question:'How can a changing isotope ratio tell us how much time has passed?',
+ objective:'Distinguish isotopes by their neutron counts and infer the half-life of carbon-14 by linearizing an exponential decay curve.',
+ setup:'A closed model sample starts with 10,000 carbon-14 nuclei and no nitrogen-14. In beta-minus decay, a neutron becomes a proton and emits an electron and an electron antineutrino. Counts are rounded population averages, so repeat runs give the same readings. One kyr is 1,000 years.',
+ predict:'Over equal time intervals, will the sample lose the same number of parent nuclei or the same fraction of the remaining parents? Explain.',
+ formula:'N = N₀ exp(−λt)   ·   ln(N₀/N) = λt   ·   t½ = ln(2)/λ',
+ procedure:['Select the elapsed time in thousands of years. Start with the 0 kyr sample. Each run begins with the original population.','Record the remaining parent and daughter counts. Each dot represents about 100 nuclei. Check the total after each run.','Compute N/N₀ and the natural logarithm ln(N₀/N) from the parent count. Use N₀ = 10000 and keep full precision until the final entry.'],
+ values:[0,3,6,9,12,15],cols:[['Elapsed time','kyr',0],['Parents','nuclei',0],['Daughters','nuclei',0],['Fraction left','',4,'Divide the remaining parent count by 10000.'],['ln(N₀/N)','',5,'Take the natural log of 10000 divided by the remaining parent count.']],
+ graph:[0,4,'kyr⁻¹'],fit:'Estimate the half-life in years.',infer:s=>1000*Math.LN2/s,unit:'yr',hint:'Divide ln(2) by the positive slope, then convert thousands of years to years.',
+ discuss:['Carbon has six protons. Compare the neutron counts in carbon-13 and carbon-14. After carbon-14 decays, why is nitrogen-14 a different element with the same mass number?','Use two successive equal time intervals to test your prediction. If a sample retains one-quarter of its original carbon-14, how old is it according to your fit?'],
+ extra:'Replace carbon-14 with stable carbon-13',compare:'Run a nonzero time. How do the parent and daughter counts compare with those in your radioactive sample?',
+ model(kyr,e){const lambda=e?0:Math.LN2/5.73,N=Math.round(10000*Math.exp(-lambda*kyr));return {kyr,lambda,t:kyr===0?1:3.2,v:[kyr,N,10000-N,N/10000,Math.log(10000/N)]}}
+},{
+ title:'Magnetism',topic:'Force on a current-carrying wire',slug:'magnetism',tag:'Magnetism',color:'#ffad76',mode:'Magnetic balance',
+ question:'Can an electric current make a wire appear lighter?',
+ objective:'Use a force gauge and a current meter to determine the magnitude and direction of a uniform magnetic field.',
+ setup:'A supported wire assembly weighs 1.000 N with the current off. A 0.200 m horizontal segment lies in a uniform field into the screen, shown by crosses. Conventional current flows to the right. The rest of the circuit is outside the field. Up is positive. The total resistance is 2.00 Ω.',
+ predict:'Use the right-hand rule to predict the magnetic force direction. Will the gauge reading increase or decrease as the current rises?',
+ formula:'F = ILB sin(θ)   ·   Fᵧ = W − T   ·   |B| = |Fᵧ|/(IL)',
+ procedure:['Select a supply voltage. Run the circuit and use the current arrow and field symbols to identify the force direction.','Record the current and the gauge reading once the assembly is in equilibrium. The straight wire is perpendicular to the magnetic field.','Subtract the gauge reading from 1.000 N to find the upward component of the magnetic force. Compute the field magnitude for each row.'],
+ values:[1,2,3,4,5,6],cols:[['Supply','V',0],['Current','A',2],['Gauge','N',4],['Magnetic force','N',4,'Use 1.000 N minus the force gauge reading.'],['Field strength','T',3,'Divide the magnetic force magnitude by current times 0.200 m.']],
+ graph:[1,3,'N/A'],fit:'Find the magnetic field magnitude.',infer:s=>Math.abs(s)/.2,unit:'T',hint:'With the wire perpendicular to the field, the slope magnitude equals L times B. Divide by 0.200 m.',
+ discuss:['Show the vertical force balance for one trial and determine the field strength from that row. Compare it with the fitted value.','Describe how your right hand gives the force direction. If the wire were turned parallel to the field at the same current, what would the gauge read?'],
+ extra:'Reverse the magnetic field',compare:'Dots indicate a field out of the screen. Does reversing the field change the magnetic force magnitude, the direction or both? Compare the two gauge readings.',
+ model(U,e){const I=U/2,B=e?-.35:.35,F=I*.2*B;return {I,B,t:2.5,v:[U,I,1-F,F,Math.abs(B)]}}
+});
+L.forEach((l,i)=>l.id=i);
+
+"use strict";
 function instrument(l,m,p,mini=false,prefix='live'){
  const id=l.id,c=l.color,O='#ffab62',A='#66e7ff',Y='#ffd777',G='#73f4c1',P='#c5b3ff',W='#edf6ff',D='#182942',S='#96aecc',R='#ff8d86';
  const root=prefix+id+'_',url=k=>'url(#'+root+k+')',T=m.t*p,v=m.v;
@@ -481,7 +602,7 @@ function instrument(l,m,p,mini=false,prefix='live'){
   art+=path(`M${bx-42} 192V292H${bx+42}V192`,S,4)+rect(bx-39,289-V/14,78,V/14,url('water'))+many(7,i=>line(bx+17,287-i*14,bx+40,287-i*14,W,1.4));
   if(p>.01&&p<.98)art+=path(`M${right} ${y-2}H${bx-26}Q${bx} ${y-2} ${bx} 185V${288-V/14}`,c,5);
   if(!mini)art+=arr(x+76,base,0,-m.h*p*7,G,'Fᵦ',27,4)+txt(bx,313,'Overflow',S,18)+txt(x,313,'Immersion',S,18);
- }else{
+ }else if(id===9){
   const amp=mini?68:62,dx=mini?590:620,x0=mini?65:50,cy=mini?173:169,phase=2*pi*m.f*T;
   const y=x=>cy-amp*cos(2*pi*x/m.l-phase),X=d=>x0+dx*d/10;
   const pts=Array.from({length:301},(_,i)=>[X(i/30),y(i/30)]);
@@ -493,6 +614,123 @@ function instrument(l,m,p,mini=false,prefix='live'){
     art+=line(x0,273,x0+dx,273,S)+many(11,i=>line(X(i),273,X(i),284,S)+txt(X(i),302,i===10?'10 m':i,S,17));
     if(first>=0&&first+m.l<10.00001)art+=line(X(first),66,X(first+m.l),66,W,2)+line(X(first),56,X(first),94,S,2)+line(X(first+m.l),56,X(first+m.l),94,S,2)+txt(X(first+m.l/2),45,'λ',W,24);
   }else art+=arr(302,66,136,0,W);
+ }else if(id===10){
+  // One piece is weighed, transferred, then submerged. The balance retains the dry reading.
+  const smooth=q=>{q=Math.max(0,Math.min(1,q));return q*q*(3-2*q)};
+  const travel=smooth((p-.25)/.41),lift=smooth((p-.11)/.22),drop=smooth((p-.65)/.32);
+  const left=441,right=560,center=(left+right)/2,vol=40+m.V*drop,level=270-vol*2.55;
+  const k=Math.cbrt(m.V/12),xx=241+(center-241)*travel,yy=172-23*k-(137-23*k)*lift+194*drop;
+  const stone=grp(xx,yy,15,k,path('M-30 -12L-7 -24L18 -18L32 0L17 21L-17 19L-29 8Z','#ffcf85',2,'#bf7d3f')+path('M-26 -11L-6 -23L17 -17L8 0Z','#f7c680',2,'#ffd483')+path('M8 0L18 -18L31 0L17 19Z','#eca568',1,'#eaa062')+path('M-27 -8L7 2L-15 17Z','#e2a569',1,'#db975d'));
+  art=rect(112,202,258,66,url('metal'),13,'#b0c6e7',1.5)+rect(194,186,96,17,'#7395b5',3)+rect(135,173,212,16,url('steel'),5)+rect(140,216,152,37,'#09192c',6)+circle(330,234,13,c)+circle(330,234,7,'#154254')+
+   txt(216,235,p>.14||mini?v[1].toFixed(2)+' g':m.off.toFixed(2)+' g',G,22)+rect(left-16,269,151,13,url('steel'),4)+rect(left+1,65,right-left-2,203,'#5377a323',8)+stone+
+   rect(left+3,level,right-left-6,270-level,url('water'))+path('M441 60V258Q441 270 453 270H548Q560 270 560 258V60L571 50','#cae2fe',3)+path('M444 '+(level-7)+'Q500 '+(level+7)+' 557 '+(level-7),c,3);
+  art+=many(41,j=>line(right-(j%5===0?26:11),270-5.1*j,right,270-5.1*j,W,j%5===0?2:1));
+  if(!mini){
+   art+=many(5,j=>txt(586,270-51*j,j*20,S,17))+txt(586,39,'mL',S,18)+txt(237,296,(m.off?'Offset · +5.00 g':'Dry mass')+(p>.14?'  ·  HOLD':''),c,18)+txt(502,302,'Water level',S,18);
+   if(p>=.98)art+=line(388,level,497,level,c,1.8,'5 4')+txt(383,level-8,v[2].toFixed(1),c,19,'end');
+   if(p<.14)art+=tag(226,63,'Sample '+v[0],Y);
+  }
+ }else if(id===11||id===12){
+  const mir=m.mirror,pos=m.f>0,real=v[1]>0,cy=165,cx=mir?512:(mini?360:402),sx=mir?(mini?9:8.7):(mini?9:8.4),sy=mini?23:11.5;
+  const ox=cx-m.u*sx,ix=cx+(mir?-1:1)*v[1]*sx,oy=cy-m.h*sy,iy=cy-v[2]*sy;
+  const trace=(x0,y0,x1,y1,q,col,dotted=false)=>{
+   if(q<=0)return '';q=Math.min(1,q);
+   const dx=x1-x0,dy=y1-y0;
+   let z=line(x0,y0,x0+q*dx,y0+q*dy,col,mini?4:2.4,dotted?'6 6':'');
+   if(q>.66&&!dotted&&Math.hypot(dx,dy)>65)z+=grp(x0+dx*.56,y0+dy*.56,Math.atan2(dy,dx)*180/pi,1,path('M-6 -4L4 0L-6 4Z',col,1.3,col));
+   return z;
+  };
+  const stick=(x,top,col)=>line(x,cy,x,top+Math.sign(cy-top)*4,col,mini?7:4.2)+grp(x,top,top<cy?0:180,mini?1.25:1,path('M0 0L-6 12H6Z',col,1,col));
+  art=line(42,cy,678,cy,'#99acce',1.6,'7 5');
+  if(mir){
+   art+=grp(cx,cy,pos?0:180,1,path('M-32 -109Q30 0 -32 109','#5d7492',11)+path('M-35 -109Q32 0 -35 109','#d6f4ff',5));
+  }else{
+   const profile=pos?'M0 -118 Q-43 0 0 118 Q43 0 0 -118Z':'M-25 -118H25 Q-9 0 25 118 H-25 Q9 0 -25 -118Z';
+   art+=grp(cx,cy,0,1,path(profile,'#9fdfff',3,'#7dc4ff59'))+line(cx,46,cx,284,'#c8dff577',1.5,'4 5');
+  }
+  const f1=cx-(mir?m.f:Math.abs(m.f))*sx,f2=mir?cx-2*m.f*sx:cx+Math.abs(m.f)*sx;
+  for(const [fx,la] of [[f1,'F'],[f2,mir?'C':'F']]){
+   art+=circle(fx,cy,4.5,W);
+   if(!mini)art+=txt(fx+(Math.abs(fx-ix)<9||Math.abs(fx-ox)<9?14:0),cy+21,la,W,17);
+  }
+  const q1=Math.min(1,p*2.8),q2=(p-.35)/.46,back=(p-.61)/.32;
+  for(const [hue,h0] of [[Y,oy],[A,cy]]){
+   art+=trace(ox,oy,cx,h0,q1,hue);
+   let f=real?Math.min(1.15,Math.abs(((ix>cx?698:22)-cx)/(ix-cx)),Math.abs(((iy>h0?304:27)-h0)/(iy-h0))):-(mir?150:152)/Math.abs(ix-cx);
+   if(!real)f=-Math.min(Math.abs(f),110/(Math.abs(iy-h0)||1));
+   art+=trace(cx,h0,cx+f*(ix-cx),h0+f*(iy-h0),real?q2:(p-.35)/.31,hue);
+   if(!real)art+=trace(cx,h0,ix,iy,back,hue,true);
+  }
+  art+=stick(ox,oy,G);
+  if(p>=(real?.76:.92)||mini)art+=stick(ix,iy,'#fa97d1')+circle(ix,iy,3,W);
+  if(!mini){
+   art+=rect(218,4,284,34,'#0a172bd9',8)+circle(236,21,5,G)+txt(249,21,'Object',G,17,'start')+circle(353,21,5,'#fa97d1')+txt(366,21,p>=.95?(real?'Real image':'Virtual image'):'Image','#fa97d1',17,'start');
+   art+=line(ox,297,cx,297,G,1.6)+line(ox,292,ox,302,G,1.8)+line(cx,292,cx,302,G,1.8)+txt((ox+cx)/2,315,'u = '+m.u+' cm',G,17);
+   art+=txt(660,315,mir?pos?'Concave':'Convex':pos?'Converging':'Diverging',S,17,'end');
+  }
+ }else if(id===13){
+  const wire='#aec4de',on=p>.12,run=on?p-.12:0;
+  const coil=(x,y,w,n,color)=>poly([[x,y],...Array.from({length:n},(_,k)=>[x+w*(k+.5)/n,y+(k%2===0?-1:1)*14]),[x+w,y]],color,mini?5:3.5);
+  const meter=(x,y,str,col)=>circle(x,y,27,'#192b43',col,3)+circle(x,y,21,col+'1b')+txt(x,y,str,col,25);
+  art=path('M138 182V139H325M464 139H568V268H138V206',wire,4)+line(112,182,164,182,Y,5)+line(123,206,153,206,W,4);
+  art+=path('M311 139V57H480V139',S,2.6)+meter(395,57,'V',A)+circle(311,139,5,W)+circle(480,139,5,W)+meter(220,139,'A',G);
+  art+=coil(325,139,139,12,c)+(m.R0?path('M450 268H315',D,6)+coil(315,268,135,12,P):'');
+  if(on){
+   const pts=[[138,182],[138,139],[568,139],[568,268],[138,268],[138,206]],len=[43,430,129,430,62];
+   art+=many(15,i=>{
+    let d=(i/15+run*m.I*5)*1094%1094,j=0;
+    while(j<4&&d>len[j]){d-=len[j];j++}
+    const [x,y]=pts[j],[z,w]=pts[j+1],X=x+(z-x)*d/len[j],Y0=y+(w-y)*d/len[j];
+    if(Y0===139&&(Math.abs(X-220)<32||X>320&&X<469)||Y0===268&&m.R0&&X>311&&X<453)return '';
+    return circle(X,Y0,mini?5:3.9,G);
+   })+arr(498,111,60,0,G,'I',-12,-20);
+  }
+  if(!mini)art+=txt(92,177,'+',Y,22)+txt(92,208,'−',W,22)+txt(86,242,v[0].toFixed(1)+' V',W,18)+txt(395,182,'Unknown R',c,20)+txt(386,307,m.R0?'20.0 Ω':'Bypass',P,19);
+ }else if(id===14){
+  const center=360,dx=70+m.r*470,xa=center-dx,xb=center+dx,r=mini?35:30,h=173;
+  const hue=m.neg?A:c;
+  const charge=(x,col,q)=>circle(x,h,r+21,col+'14')+circle(x,h,r+9,col+'25')+circle(x,h,r,col,col,2)+line(x-12,h,x+12,h,D,5)+(q?line(x,h-12,x,h+12,D,5):'')+circle(x-12,h-16,4,'#ffffffc0');
+  const force=(mini?111:111*Math.abs(v[2])/5.394)*Math.min(1,p*1.55),side=m.neg?-1:1;
+  art=line(55,213,665,213,S,3)+many(31,j=>line(55+j*610/30,214,55+j*610/30,214+(j%5?7:14),S,1.2));
+  art+=rect(xa-r-4,202,2*r+8,11,url('steel'),3)+rect(xb-r-4,202,2*r+8,11,url('steel'),3)+charge(xa,c,true)+charge(xb,hue,!m.neg);
+  art+=arr(xa,98,-side*force,0,Y,'Fₐ')+arr(xb,98,side*force,0,Y,'Fᵦ');
+  art+=line(xa,261,xb,261,A,2)+line(xa,249,xa,272,A,2)+line(xb,249,xb,272,A,2);
+  if(!mini)art+=txt(xa,36,'A   +2.00 μC',c,20)+txt(xb,36,'B   '+(m.neg?'−':'+')+'q',hue,20)+txt(center,288,'r = '+v[0]+' cm',A,20);
+ }else if(id===15){
+  const xa=143,xb=577,y=165,dx=xb-xa,xx=xa+dx*(.5+(m.x/.1-.5)*Math.min(1,p*1.67)),pc=m.q<0?P:Y;
+  art+=many(20,i=>rect(xa+i*dx/20,45,dx/20+.3,236,i<10?R+('0'+Math.round(36-i*3).toString(16)).slice(-2):A+('0'+Math.round(9+(i-10)*3).toString(16)).slice(-2)));
+  for(const [x,col,sign] of [[xa-13,R,'+'],[xb+13,A,'−']]){
+   art+=rect(x-13,34,26,258,col+'33',6,col,2)+many(7,j=>txt(x,53+j*37,sign,col,22));
+  }
+  art+=many(5,j=>arr(xa+12,67+j*49,dx-24,0,'#97f8d899'));
+  art+=line(xx,47,xx,283,W,1.5,'4 6')+beacon(xx,y,mini?23:18,pc)+line(xx-7,y,xx+7,y,D,3.5)+(m.q>0?line(xx,y-7,xx,y+7,D,3.5):'');
+  if(p>.62)art+=arr(xx,137,(m.q<0?-1:1)*(mini?66:38),0,Y,'F',0,-13);
+  art+=line(xa,285,xb,285,S,1.5)+many(11,j=>line(xa+dx*j/10,285,xa+dx*j/10,293,S,1.5));
+  if(!mini)art+=txt(xa,18,'+120 V',R,18)+txt(xb,18,'0 V',A,18)+txt(360,18,(m.q<0?'−':'+')+'2.00 μC',pc,18)+txt(xx,310,v[0]+' cm',W,17)+txt(53,167,'E →',G,21);
+ }else if(id===16){
+  const stable=!m.lambda,N=stable?13:14,remaining=Math.round(100*Math.exp(-m.lambda*m.kyr*p)),r=mini?13.5:11;
+  art+=circle(236,153,94,'#86ddc115',c+'44',2)+circle(236,153,83,'#86ddc111',c+'66',1.4);
+  const atoms=[[0,0],[1,0],[-1,0],[-.5,-.87],[.5,-.87],[-.5,.87],[.5,.87],[1.5,-.87],[-1.5,-.87],[1.5,.87],[-1.5,.87],[0,-1.74],[0,1.74],[1,-1.74]];
+  const protons=[0,3,6,7,10,12];
+  art+=many(N,i=>{const [u,z]=atoms[i],x=236+2*r*u,y=155+2*r*z,b=protons.includes(i);
+   return circle(x,y,r,b?R:'#9dc4eb','#253c58',1.1)+circle(x-3,y-3,3,'#ffffff7a')+(b?txt(x,y,'+',W,15):'');
+  });
+  art+=rect(380,43,219,219,'#091729',12,'#48607c',1.8);
+  art+=many(100,i=>{const parent=(i*43+11)%100<remaining,x=399+20*(i%10),y=62+20*Math.floor(i/10);
+   return parent?circle(x,y,6.15,c):circle(x,y,5.4,'#3c2b24',O,1.8);
+  });
+  if(!mini)art+=txt(236,34,stable?'¹³C   ·   Stable':'¹⁴C   ·   Parent',c,21)+txt(236,271,'6 protons',R,19)+txt(236,298,(N-6)+' neutrons','#acd4ff',19)+txt(490,22,'Model population',W,18)+circle(395,286,6,c)+txt(408,286,'Parent',c,17,'start')+circle(485,286,5,D,O,2)+txt(498,286,'Daughter',O,17,'start');
+ }else if(id===17){
+  const y=194,b=m.B>0,st=Math.min(1,p*1.7),force=m.I*34*st;
+  art+=rect(192,100,336,184,'#3962b525',10,'#577eac',1.4);
+  art+=many(28,i=>{const x=220+46*(i%7),h=123+45*Math.floor(i/7);
+   return circle(x,h,12,'#102d49','#528599',1.4)+(b?line(x-5,h-5,x+5,h+5,A,2.4)+line(x-5,h+5,x+5,h-5,A,2.4):circle(x,h,3.5,A));
+  });
+  art+=path('M166 194V80L360 64L554 80V194','#c2d5e8',2)+rect(282,12,156,55,url('metal'),10,S,1.4)+rect(296,24,128,30,'#112235',4)+txt(360,39,(1-v[3]*st).toFixed(4)+' N',G,21);
+  art+=rect(112,y-6,496,12,'#bd773b',6)+line(113,y-4,607,y-4,'#ffd185',3);
+  if(p>0)art+=many(13,i=>circle(115+491*((i/13+p*m.I*.22)%1),y,4,Y));
+  art+=arr(112,151,56,0,Y,'I')+arr(360,y,0,(b?-1:1)*force,R,'F',22,1);
+  if(!mini)art+=txt(360,310,'0.200 m in field',W,18)+txt(104,277,b?'B into':'B out of',A,17)+txt(104,298,'screen',A,17);
  }
  return `<svg class="instrument" xmlns="http://www.w3.org/2000/svg" viewBox="${mini?'87 0 546 330':'0 0 720 330'}" ${mini?'aria-hidden="true"':'role="img" aria-label="'+l.topic+'. '+l.setup+'"'}>${defs}${rect(0,0,720,330,'#0d1a30')}${rect(0,0,720,330,url('bg'))}${rect(0,0,720,330,url('grid'))}${art}</svg>`;
 }
@@ -534,10 +772,10 @@ let playing=false,progress=0,raf=0,lastTick=0,extra=false,sim,toastTimer,demo=fa
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let rate=1,chooseRestore=null;
 function cleanData(d){
- if(d?.version!==1||!Array.isArray(d.labs)||d.labs.length!==10)throw Error('Invalid backup');
+ if(d?.version!==1||!Array.isArray(d.labs)||![10,L.length].includes(d.labs.length))throw Error('Invalid backup');
  const copy=fresh(),st=x=>typeof x==='string'?x.slice(0,limit):'';
  copy.student=st(d.student).slice(0,90);copy.section=st(d.section).slice(0,90);
- copy.labs.forEach((c,i)=>{
+ copy.labs.slice(0,d.labs.length).forEach((c,i)=>{
    const u=d.labs[i],a=L[i];if(!u||u.rows?.length!==a.values.length||u.run?.length!==a.values.length)throw Error();
    c.started=!!u.started;c.r=Number.isInteger(u.r)&&a.values[u.r]!==undefined?u.r:0;c.tab=[0,1,2,3].includes(u.tab)?u.tab:0;
    for(const z of ['q1','q2','pred','ext','estimate'])c[z]=st(u[z]);
@@ -577,17 +815,25 @@ function steps(l,u){
  return [!!u.pred.trim(),valid===l.values.length,analysis(l,u).ok,!!u.q1.trim()&&!!u.q2.trim()];
 }
 function complete(l,u){return steps(l,u).every(Boolean)}
-const sample=[3,3,2,2,3,4,3,3,4,2],times=[.72,.55,.35,1,.64,.09,.54,.33,1,.73];
-function home(){
+const sample=[3,3,2,2,3,4,3,3,4,2,4,3,4,4,0,2,2,5],times=[.72,.55,.35,1,.64,.09,.54,.33,1,.73,.2,1,1,1,1,1,1,1];
+function home(set){
+ const group=set==='new-labs'?2:set==='core'?1:0;
+ const sets=[['home','All labs'],['core','Labs 01–10'],['new-labs','Labs 11–18']];
+ const groups=['Choose an experiment, collect measurements and build your report.','Motion, forces, energy, fluids and waves.','Measurement, optics, electricity, nuclear physics and magnetism.'];
+ const active=(i)=>!group||(group===1?i<10:i>=10);
  const ready=L.filter((l,i)=>complete(l,db.labs[i])).length;
- $('breadcrumbs').innerHTML='<span class="course">Physics I</span>';
- $('app').innerHTML=`<div class="intro"><div><h1>Physics I Laboratory</h1><p>Run experiments, collect measurements and build your lab reports.</p></div>
- <div class="progressBox"><div class="spread"><b>Course progress</b><span>${ready} of 10 complete</span></div><div class="segments">${L.map((l,i)=>'<i class="'+(complete(l,db.labs[i])?'on':db.labs[i].started?'part':'')+'"></i>').join('')}</div></div></div>
- <div class="spread strip"><h2>Experiments</h2><div class="filters" role="group" aria-label="Filter experiments">${['All labs','In progress','Completed'].map((z,i)=>btn('filter',z,'','filter','data-f="'+i+'" aria-pressed="'+(i===0)+'"')).join('')}</div></div>
- <div class="grid" id="library">${L.map((l,i)=>{
+ $('breadcrumbs').innerHTML='<span class="course">Physics I &amp; II</span>';
+ $('app').innerHTML=`<div class="intro"><div><h1>Physics Laboratory</h1><p>${groups[group]}</p></div>
+ <div class="progressBox"><div class="spread"><b>Course progress</b><span>${ready} of ${L.length} complete</span></div><div class="segments">${L.map((l,i)=>'<i class="'+(complete(l,db.labs[i])?'on':db.labs[i].started?'part':'')+'"></i>').join('')}</div></div></div>
+ <div class="spread strip">
+ <nav class="filters" aria-label="Lab collections">${sets.map(([path,title],i)=>'<a class="filter" href="#'+path+'" '+(i===group?'aria-current="page"':'')+'>'+title+'</a>').join('')}</nav>
+ <label class="progressFilter"><span>Progress</span><select id="showStatus" aria-label="Filter by progress"><option value="0">All statuses</option><option value="1">In progress</option><option value="2">Completed</option><option value="3">Not started</option></select></label>
+ </div>
+ <div class="grid ${group===2?'extended':''}" id="library">${L.map((l,i)=>{
+  if(!active(i))return '';
   const u=db.labs[i],done=complete(l,u),n=completed(l,u),status=done?2:u.started?1:0;
   return `<a href="#${l.slug}" data-status="${status}" class="tile"><div class="thumb">${instrument(l,l.model(l.values[sample[i]],false),times[i],true,'catalog')}<span class="number">${num(i)}</span></div><div class="info"><h3>${l.title}</h3><p>${l.topic}</p><span class="status s${status}">${status?done?icon('check',16)+'Report ready':numStatus(l,u):icon('table',15)+l.values.length+' trials'}</span></div></a>`;
- }).join('')}</div><div class="empty" hidden id="empty">No experiments in this view yet. Choose All labs to start.</div>`;
+ }).join('')}</div><div class="empty" hidden id="empty">No matching experiments. Choose All statuses to see this collection.</div>`;
 }
 function numStatus(l,u){return '<span class="inDot"></span>'+(completed(l,u)===l.values.length?'Data collected':completed(l,u)+' of '+l.values.length+' trials')}
 function footer(){
@@ -616,7 +862,7 @@ function showStage(j,top=true){
 function route(){
  stop();closeModal();const key=location.hash.slice(1).split('/')[0];
  const i=L.findIndex(l=>l.slug===key);focusId=i;
- if(i<0){lab=null;s=null;document.title='Vector Lab • Physics I';home()}
+ if(i<0){lab=null;s=null;document.title='Vector Lab • Physics I & II';home(key)}
  else{lab=L[i];s=db.labs[i];s.started=true;labShell();showStage(s.tab,false)}
  footer();scrollTo(0,0)
 }
@@ -654,7 +900,7 @@ function collect(){
  prepare();
 }
 function dataTable(){
- let rows=lab.values.map((x,i)=>`<tr data-row="${i}"><th scope="row">${btn('trial',String(i+1),'','rowno','data-id="'+i+'" aria-label="Select trial '+(i+1)+'"')}</th><td class="fixed">${fmt(x,lab.cols[0][2])}</td>${lab.cols.slice(1).map((col,j)=>`<td>${j<2?'<span class="mirror" aria-hidden="true"></span>':''}<input class="cell" data-r="${i}" data-j="${j+1}" aria-label="Trial ${i+1}, ${heading(col)}" value="${esc(s.rows[i][j+1])}" inputmode="${lab.id===6?'text':'decimal'}" autocomplete="off" maxlength="20" spellcheck="false" placeholder="${fmt(0,col[2])}"></td>`).join('')}<td class="checkmark"></td></tr>`).join('');
+ let rows=lab.values.map((x,i)=>`<tr data-row="${i}"><th scope="row">${btn('trial',String(i+1),'','rowno','data-id="'+i+'" aria-label="Select trial '+(i+1)+'"')}</th><td class="fixed">${fmt(x,lab.cols[0][2])}</td>${lab.cols.slice(1).map((col,j)=>`<td>${j<2?'<span class="mirror" aria-hidden="true"></span>':''}<input class="cell" data-r="${i}" data-j="${j+1}" aria-label="Trial ${i+1}, ${heading(col)}" value="${esc(s.rows[i][j+1])}" inputmode="${(lab.id===6||lab.signed)?'text':'decimal'}" autocomplete="off" maxlength="20" spellcheck="false" placeholder="${fmt(0,col[2])}"></td>`).join('')}<td class="checkmark"></td></tr>`).join('');
  return `<div class="scroll"><table class="entries"><thead><tr><th>Trial</th>${lab.cols.map((col,j)=>'<th><small>'+(j?(col[3]?'Calculate':'Measure'):'Set')+'</small>'+heading(col)+'</th>').join('')}<th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 function refreshRows(){
@@ -716,7 +962,7 @@ function panelState(){
 }
 function updateScene(){
  $('scene').innerHTML=instrument(lab,sim,progress);
- $('timer').textContent=lab.id===3?'Static test':fmt(sim.t*progress,3)+' s';
+ $('timer').textContent=lab.id===3?'Static test':lab.id===16?fmt(sim.kyr*progress,2)+' kyr':lab.mode||fmt(sim.t*progress,3)+' s';
  $('timeline').value=Math.round(1000*progress);
  $('timeline').style.setProperty('--at',progress*100+'%');
 }
@@ -766,13 +1012,14 @@ function plot(l,u,narrow=false){
  if(pts.length<2)return '<div class="empty graphEmpty">'+icon('chart',38)+'<h3>'+(a!==''&&b!==''&&a!==b?'Check at least two rows':'Choose two different axes')+'</h3><p>Points appear here from your checked rows.</p></div>';
  const w=narrow?390:680,h=narrow?328:368,sz=narrow?12.5:15;
  const x0=narrow?76:94,x1=w-26,y0=h-56,y1=25;
- let [xmin,xmax,xt]=span(pts.map(pt=>pt[0]),narrow?4:6),[ymin,ymax,yt]=span(pts.map(pt=>pt[1]).concat(u.fit&&fit?[fit.b,fit.b+fit.s*xmax]:[]),5);
+ let [xmin,xmax,xt]=span(pts.map(pt=>pt[0]),narrow?4:6),[ymin,ymax,yt]=span(pts.map(pt=>pt[1]).concat(u.fit&&fit?[fit.b,fit.b+fit.s*xmax,fit.b+fit.s*xmin]:[]),5);
  const X=x=>x0+(x-xmin)*(x1-x0)/(xmax-xmin),Y=y=>y0-(y-ymin)*(y0-y1)/(ymax-ymin);
  const line=(x,y,z,r,c,sw=1,da='')=>`<line x1="${x}" y1="${y}" x2="${z}" y2="${r}" stroke="${c}" stroke-width="${sw}" stroke-dasharray="${da}"/>`;
  const txt=(x,y,t,pos='middle',bold=false)=>`<text x="${x}" y="${y}" text-anchor="${pos}" font-size="${sz}" font-family="Arial,sans-serif" font-weight="${bold?600:400}" fill="#2e405d">${esc(t)}</text>`;
  const tick=x=>Math.abs(x)<1e-10?'0':Math.abs(x)<.01||Math.abs(x)>=1e5?Number(x.toPrecision(3)).toExponential().replace('e+','e'):short(x,5);
  let svg=xt.map(x=>line(X(x),y0,X(x),y1,'#dbe3ed')+txt(X(x),y0+21,tick(x))).join('')+yt.map(y=>line(x0,Y(y),x1,Y(y),'#dbe3ed')+txt(x0-10,Y(y)+5,tick(y),'end')).join('');
  svg+=line(x0,y0,x1,y0,'#60718d',1.5)+line(x0,y0,x0,y1,'#60718d',1.5);
+ if(xmin<0&&xmax>0)svg+=line(X(0),y0,X(0),y1,'#8c9eb9',1,'4 5');
  if(ymin<0&&ymax>0)svg+=line(x0,Y(0),x1,Y(0),'#8c9eb9',1,'4 5');
  const hLabel=heading(l.cols[a]),vLabel=heading(l.cols[b]);
  svg+=txt((x0+x1)/2,h-8,hLabel,'middle',true)+'<g transform="translate(17 '+(y0+y1)/2+') rotate(-90)">'+txt(0,0,vLabel,'middle',true)+'</g>';
@@ -807,7 +1054,7 @@ function graph(){
  <div id="stats"></div>
  <div class="row">${btn('collect','Data table','table','outline')}${btn('csv','Export CSV','download','link')}</div></div>
  <section class="surface pad stack graphOptions"><h2>Build your graph</h2>
- <p>Plot <b>${lab.cols[lab.graph[1]][0].toLowerCase()}</b> on the vertical axis against <b>${lab.cols[lab.graph[0]][0].toLowerCase()}</b> on the horizontal axis. Use all ${total} trials.</p>
+ <p>Plot <b>${heading(lab.cols[lab.graph[1]])}</b> on the vertical axis against <b>${heading(lab.cols[lab.graph[0]])}</b> on the horizontal axis. Use all ${total} trials.</p>
  ${axes(lab,s)}
  ${btn('fit','Fit a straight line','chart','primary wide','id="fit"')}
  <p class="hint" id="fitHint"></p>
@@ -875,7 +1122,7 @@ const printCSS=`
 `;
 function paper(l,u){
  const a=analysis(l,u),ans=x=>'<p>'+esc(x||'No response yet.')+'</p>';
- return `<article class="paper"><section class="sheet"><div class="stripe">VECTOR LAB &nbsp; · &nbsp; PHYSICS I &nbsp; / &nbsp; LAB ${num(l.id)} &nbsp; / &nbsp; ${complete(l,u)?'COMPLETE':'DRAFT'}</div>
+ return `<article class="paper"><section class="sheet"><div class="stripe">VECTOR LAB &nbsp; · &nbsp; PHYSICS &nbsp; / &nbsp; LAB ${num(l.id)} &nbsp; / &nbsp; ${complete(l,u)?'COMPLETE':'DRAFT'}</div>
  <h1>${l.title}</h1><p>${esc(db.student||'Name ___________________')} &nbsp; · &nbsp; ${esc(db.section||'Section __________')} &nbsp; · &nbsp; ${new Date().toLocaleDateString('en-US')}</p>
  <h2>Objective and method</h2><p>${l.objective} ${l.setup}</p>
  <h2>Measurements</h2>${rawTable(l,u)}<small>${completed(l,u)} of ${l.values.length} trials checked. The graph includes checked trials only.</small>
@@ -898,8 +1145,8 @@ function guide(){
  <li><b>Collect data.</b> Run each setting. Copy the final sensor readings into the matching row and compute the remaining columns. Use degrees for angles. On narrow screens, blue numbers above the measurement boxes repeat the readings as you scroll across the table. You can enter decimals or scientific notation such as 2e-4.</li>
  <li><b>Graph &amp; fit.</b> Choose the requested axes. Fit a line to the checked rows and use its slope or intercept to calculate the result.</li>
  <li><b>Report.</b> Answer both analysis questions. Download your report or print it as a PDF and submit it through your course site.</li></ol>
- <h3>Reading the instruments</h3><p>The instrument values are ideal simulated measurements rounded to the displayed precision. Keep extra digits in your calculations. Slider time is model time. Playback is slowed down or accelerated for visibility. With reduced motion enabled, runs jump to the final reading. Use the replay slider to inspect the motion.</p>
- <p>Diagrams use enlarged objects and arrows. Take measurements from the instruments. The optional Explore setting changes one condition without altering your main table.</p>
+ <h3>Reading the instruments</h3><p>The instrument values are ideal simulated measurements rounded to the displayed precision. Keep extra digits in your calculations. Use the model clock for motion or decay. For optical and electrical measurements, the slider shows the stages of a schematic demonstration. Playback is slowed down or accelerated for visibility. With reduced motion enabled, runs jump to the final reading. Use the replay slider to inspect the motion.</p>
+ <p>Diagram objects, arrow lengths and vertical image heights are enlarged for visibility. Take measurements from the instruments. The optional Explore setting changes one condition without altering your main table.</p>
  <h3>Protect your work</h3><p>No account is required. This lab does not send responses to your instructor. My work lets you save and restore a backup. On shared computers, save a backup and clear your local work before leaving.</p>
  ${btn('clear','Clear all local work','reset','outline')}</div>`);
 }
@@ -919,11 +1166,6 @@ document.addEventListener('click',async e=>{
   case 'close':closeModal();break;
   case 'guide':guide();break;
   case 'work':work();break;
-  case 'filter':{
-    document.querySelectorAll('.filter').forEach(x=>x.setAttribute('aria-pressed',x===b));
-    document.querySelectorAll('.tile').forEach(x=>x.hidden=b.dataset.f!=='0'&&b.dataset.f!==x.dataset.status);
-    $('empty').hidden=!!document.querySelector('.tile:not([hidden])');break;
-  }
   case 'method':openModal('Procedure · '+lab.title,'<div class="stack"><p>'+lab.setup+'</p>'+stepsList(lab)+equation(lab)+'<h3>Calculation hints</h3>'+lab.cols.slice(3).map(c=>'<p><b>'+c[0]+'</b> &nbsp; '+c[3]+'</p>').join('')+btn('close','Continue experiment')+'</div>');break;
   case 'tab':showStage(+b.dataset.id);break;
   case 'begin':case 'collect':showStage(1);break;
@@ -958,7 +1200,7 @@ document.addEventListener('click',async e=>{
   case 'import':if(chooseRestore){db=chooseRestore;chooseRestore=null;save();route();toast('Backup restored.')}break;
   case 'reset':confirmBox('Reset '+lab.title+'?','This removes your data and responses for this experiment only. Save a backup first if you want a copy.','resetthis','Reset this lab');break;
   case 'resetthis':db.labs[focusId]=initial(lab);save();route();break;
-  case 'clear':confirmBox('Clear all local work?','This removes local work from all ten experiments, including any student details. Downloaded backups stay on your device.','clearall','Clear all local work');break;
+  case 'clear':confirmBox('Clear all local work?','This removes local work from all '+L.length+' experiments, including any student details. Downloaded backups stay on your device.','clearall','Clear all local work');break;
   case 'clearall':db=fresh();save();closeModal();if(focusId>=0)location.hash='home';else route();break;
   case 'share':{
    const url=location.origin+location.pathname+'#'+lab.slug;
@@ -982,12 +1224,19 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',async e=>{
  const a=e.target;
+ if(a.id==='showStatus'){
+   document.querySelectorAll('.tile').forEach(t=>t.hidden=a.value!=='0'&&(a.value==='3'?'0':a.value)!==t.dataset.status);
+   $('empty').hidden=!!document.querySelector('.tile:not([hidden])');
+ }
  if(a.id==='jump')location.hash=a.value;
  if(a.id==='extra'){extra=a.checked;prepare()}
  if(a.id==='rate')rate=+a.value;
  if(a.id==='xaxis'||a.id==='yaxis'){s[a.id[0]]=a.value;s.fit=false;s.estimate='';$('estimate').value='';save();updatePlot()}
  if(a.id==='restore'&&a.files[0]){
-  try{if(a.files[0].size>2000000)throw Error();chooseRestore=cleanData(JSON.parse(await a.files[0].text()));confirmBox('Restore this backup?','This replaces the current browser’s work for all ten experiments.','import','Restore backup')}
+  try{if(a.files[0].size>2000000)throw Error();const record=JSON.parse(await a.files[0].text());chooseRestore=cleanData(record);
+   const old=record.labs.length<L.length;
+   if(old)chooseRestore.labs.splice(record.labs.length,L.length,...db.labs.slice(record.labs.length));
+   confirmBox('Restore this backup?',old?'This backup replaces work for Labs 01–10 and the student details. Your work for Labs 11–18 will stay in this browser.':'This replaces the current browser’s work for all '+L.length+' experiments.','import','Restore backup')}
   catch{openModal('Could not restore','<p>Select a valid Vector Lab backup file in JSON format.</p>')}
  }
 });
